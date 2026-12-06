@@ -1,0 +1,146 @@
+Running 4 configurations; Chrome: Google Chrome 154.0.8037.97 ; log: results/logs/rq34_20261206_113317.log
+=== [1/4] 11:33:17  ALL  c2_16  threads=1  runs=30 ===
+[chrome] config {"mode":"bench","circuit":"c2_16","threads":"1","runs":30,"warmup":5,"kernel":"plain","opt":"qap,ntt,msm:ba","builds":"","iters":"","reps":""}
+[chrome] crossOriginIsolated=true  hardwareConcurrency=4
+[chrome] Failed to load resource: the server responded with a status of 403 (Forbidden)
+[chrome] worker ready in 228.6 ms
+[chrome] fetched zkey (31.4 MB) + wasm in 205.5 ms
+[chrome] kernel plain (plain, 1 thread(s)) loaded in 21.8 ms; stages: qap,ntt,msm:ba
+[chrome] cold 0/35  witness 266.5 ms  prove 2973.7 ms
+[chrome] warmup 1/35  witness 202.4 ms  prove 2750.3 ms
+[chrome] warmup 2/35  witness 214.3 ms  prove 2752.7 ms
+[chrome] warmup 3/35  witness 204.4 ms  prove 2748.7 ms
+[chrome] warmup 4/35  witness 215.2 ms  prove 2743.0 ms
+[chrome] warmup 5/35  witness 234.0 ms  prove 2766.2 ms
+[chrome] warm 6/35  witness 212.0 ms  prove 2743.2 ms
+[chrome] warm 7/35  witness 244.5 ms  prove 2747.9 ms
+[chrome] warm 8/35  witness 218.2 ms  prove 2752.4 ms
+[chrome] warm 9/35  witness 210.7 ms  prove 2767.1 ms
+[chrome] warm 10/35  witness 215.9 ms  prove 2752.1 ms
+[chrome] warm 11/35  witness 217.4 ms  prove 2754.1 ms
+[chrome] warm 12/35  witness 212.3 ms  prove 2743.4 ms
+[chrome] warm 13/35  witness 215.8 ms  prove 2745.4 ms
+[chrome] warm 14/35  witness 214.7 ms  prove 2748.8 ms
+[chrome] warm 15/35  witness 209.3 ms  prove 2744.0 ms
+[chrome] warm 16/35  witness 242.9 ms  prove 2742.3 ms
+[chrome] warm 17/35  witness 235.3 ms  prove 2748.8 ms
+[chrome] warm 18/35  witness 211.9 ms  prove 2743.7 ms
+[chrome] warm 19/35  witness 243.2 ms  prove 2751.3 ms
+[chrome] warm 20/35  witness 227.2 ms  prove 2751.9 ms
+[chrome] warm 21/35  witness 216.8 ms  prove 2745.1 ms
+[chrome] warm 22/35  witness 221.5 ms  prove 2746.1 ms
+[chrome] warm 23/35  witness 217.2 ms  prove 2758.7 ms
+[chrome] warm 24/35  witness 213.8 ms  prove 2747.4 ms
+[chrome] warm 25/35  witness 261.1 ms  prove 2744.3 ms
+[chrome] warm 26/35  witness 217.2 ms  prove 2745.4 ms
+[chrome] warm 27/35  witness 220.5 ms  prove 2747.1 ms
+[chrome] warm 28/35  witness 248.0 ms  prove 2747.4 ms
+[chrome] warm 29/35  witness 216.0 ms  prove 2749.2 ms
+[chrome] warm 30/35  witness 222.5 ms  prove 2746.1 ms
+[chrome] warm 31/35  witness 245.3 ms  prove 2747.5 ms
+[chrome] warm 32/35  witness 218.3 ms  prove 2754.0 ms
+[chrome] warm 33/35  witness 214.9 ms  prove 2749.5 ms
+[chrome] warm 34/35  witness 258.2 ms  prove 2744.8 ms
+[chrome] warm 35/35  witness 215.0 ms  prove 2746.1 ms
+[chrome] page memory: 60 MiB
+[chrome] DONE
+chrome ALL c2_16 threads=1: 30 warm runs | median total 2968.3 ms | median prove 2747.4 ms | all proofs verified: true
+=== [2/4] 11:35:56  ALL  c2_16  threads=all  runs=30 ===
+[chrome] config {"mode":"bench","circuit":"c2_16","threads":"all","runs":30,"warmup":5,"kernel":"threads","opt":"qap,ntt,msm:ba","builds":"","iters":"","reps":""}
+[chrome] crossOriginIsolated=true  hardwareConcurrency=4
+[chrome] Failed to load resource: the server responded with a status of 403 (Forbidden)
+[chrome] worker ready in 235.3 ms
+[chrome] fetched zkey (31.4 MB) + wasm in 191.4 ms
+[chrome] kernel threads (threads, 4 thread(s)) loaded in 67.7 ms; stages: qap,ntt,msm:ba
+[chrome] cold 0/35  witness 279.4 ms  prove 1940.6 ms
+[chrome] warmup 1/35  witness 201.0 ms  prove 1581.3 ms
+[chrome] warmup 2/35  witness 204.6 ms  prove 1622.2 ms
+[chrome] warmup 3/35  witness 229.9 ms  prove 1564.3 ms
+[chrome] warmup 4/35  witness 217.5 ms  prove 1653.6 ms
+[chrome] warmup 5/35  witness 210.1 ms  prove 1603.2 ms
+[chrome] warm 6/35  witness 235.4 ms  prove 1572.5 ms
+[chrome] warm 7/35  witness 228.6 ms  prove 1570.7 ms
+[chrome] warm 8/35  witness 214.0 ms  prove 1567.5 ms
+[chrome] warm 9/35  witness 209.3 ms  prove 1568.2 ms
+[chrome] warm 10/35  witness 229.7 ms  prove 1572.2 ms
+[chrome] warm 11/35  witness 214.4 ms  prove 1566.1 ms
+[chrome] warm 12/35  witness 213.8 ms  prove 1591.1 ms
+[chrome] warm 13/35  witness 233.7 ms  prove 1567.8 ms
+[chrome] warm 14/35  witness 215.0 ms  prove 1574.2 ms
+[chrome] warm 15/35  witness 214.7 ms  prove 1578.3 ms
+[chrome] warm 16/35  witness 255.6 ms  prove 1639.3 ms
+[chrome] warm 17/35  witness 217.3 ms  prove 1575.7 ms
+[chrome] warm 18/35  witness 208.3 ms  prove 1575.3 ms
+[chrome] warm 19/35  witness 237.4 ms  prove 1564.6 ms
+[chrome] warm 20/35  witness 218.3 ms  prove 1567.9 ms
+[chrome] warm 21/35  witness 214.9 ms  prove 1628.9 ms
+[chrome] warm 22/35  witness 210.8 ms  prove 1567.9 ms
+[chrome] warm 23/35  witness 219.6 ms  prove 1672.6 ms
+[chrome] warm 24/35  witness 212.7 ms  prove 1619.1 ms
+[chrome] warm 25/35  witness 214.0 ms  prove 1638.0 ms
+[chrome] warm 26/35  witness 213.2 ms  prove 1574.0 ms
+[chrome] warm 27/35  witness 220.3 ms  prove 1577.4 ms
+[chrome] warm 28/35  witness 214.3 ms  prove 1575.3 ms
+[chrome] warm 29/35  witness 212.0 ms  prove 1568.2 ms
+[chrome] warm 30/35  witness 215.8 ms  prove 1567.6 ms
+[chrome] warm 31/35  witness 211.3 ms  prove 1571.1 ms
+[chrome] warm 32/35  witness 211.6 ms  prove 1571.2 ms
+[chrome] warm 33/35  witness 216.9 ms  prove 1571.8 ms
+[chrome] warm 34/35  witness 217.2 ms  prove 1573.1 ms
+[chrome] warm 35/35  witness 213.1 ms  prove 1602.8 ms
+[chrome] page memory: 68 MiB
+[chrome] DONE
+chrome ALL c2_16 threads=all: 30 warm runs | median total 1791.6 ms | median prove 1572.8 ms | all proofs verified: true
+=== [3/4] 11:38:35  ALL  c2_18  threads=1  runs=10 ===
+[chrome] config {"mode":"bench","circuit":"c2_18","threads":"1","runs":10,"warmup":5,"kernel":"plain","opt":"qap,ntt,msm:ba","builds":"","iters":"","reps":""}
+[chrome] crossOriginIsolated=true  hardwareConcurrency=4
+[chrome] Failed to load resource: the server responded with a status of 403 (Forbidden)
+[chrome] worker ready in 214.1 ms
+[chrome] fetched zkey (125.7 MB) + wasm in 597.9 ms
+[chrome] kernel plain (plain, 1 thread(s)) loaded in 59.5 ms; stages: qap,ntt,msm:ba
+[chrome] cold 0/15  witness 811.6 ms  prove 10861.2 ms
+[chrome] warmup 1/15  witness 805.4 ms  prove 10549.5 ms
+[chrome] warmup 2/15  witness 809.7 ms  prove 10519.8 ms
+[chrome] warmup 3/15  witness 798.4 ms  prove 10489.9 ms
+[chrome] warmup 4/15  witness 806.8 ms  prove 10485.9 ms
+[chrome] warmup 5/15  witness 800.2 ms  prove 10495.7 ms
+[chrome] warm 6/15  witness 806.9 ms  prove 10514.8 ms
+[chrome] warm 7/15  witness 800.2 ms  prove 10508.0 ms
+[chrome] warm 8/15  witness 817.9 ms  prove 10502.1 ms
+[chrome] warm 9/15  witness 823.4 ms  prove 10497.3 ms
+[chrome] warm 10/15  witness 874.2 ms  prove 10493.9 ms
+[chrome] warm 11/15  witness 827.0 ms  prove 10486.1 ms
+[chrome] warm 12/15  witness 868.7 ms  prove 10494.4 ms
+[chrome] warm 13/15  witness 820.5 ms  prove 10514.6 ms
+[chrome] warm 14/15  witness 861.5 ms  prove 10506.6 ms
+[chrome] warm 15/15  witness 907.2 ms  prove 10503.2 ms
+[chrome] page memory: 138 MiB
+[chrome] DONE
+chrome ALL c2_18 threads=1: 10 warm runs | median total 11328.4 ms | median prove 10502.7 ms | all proofs verified: true
+=== [4/4] 11:42:24  ALL  c2_18  threads=all  runs=10 ===
+[chrome] config {"mode":"bench","circuit":"c2_18","threads":"all","runs":10,"warmup":5,"kernel":"threads","opt":"qap,ntt,msm:ba","builds":"","iters":"","reps":""}
+[chrome] crossOriginIsolated=true  hardwareConcurrency=4
+[chrome] Failed to load resource: the server responded with a status of 403 (Forbidden)
+[chrome] worker ready in 222.6 ms
+[chrome] fetched zkey (125.7 MB) + wasm in 594.5 ms
+[chrome] kernel threads (threads, 4 thread(s)) loaded in 105.5 ms; stages: qap,ntt,msm:ba
+[chrome] cold 0/15  witness 796.5 ms  prove 6576.7 ms
+[chrome] warmup 1/15  witness 793.0 ms  prove 6024.8 ms
+[chrome] warmup 2/15  witness 824.6 ms  prove 6227.5 ms
+[chrome] warmup 3/15  witness 812.0 ms  prove 6180.2 ms
+[chrome] warmup 4/15  witness 844.0 ms  prove 6030.5 ms
+[chrome] warmup 5/15  witness 833.6 ms  prove 5977.0 ms
+[chrome] warm 6/15  witness 835.2 ms  prove 5985.4 ms
+[chrome] warm 7/15  witness 832.5 ms  prove 5974.8 ms
+[chrome] warm 8/15  witness 836.8 ms  prove 6040.6 ms
+[chrome] warm 9/15  witness 839.9 ms  prove 6018.8 ms
+[chrome] warm 10/15  witness 841.3 ms  prove 6003.1 ms
+[chrome] warm 11/15  witness 839.4 ms  prove 5985.9 ms
+[chrome] warm 12/15  witness 891.8 ms  prove 6014.0 ms
+[chrome] warm 13/15  witness 909.5 ms  prove 6185.9 ms
+[chrome] warm 14/15  witness 837.1 ms  prove 6028.3 ms
+[chrome] warm 15/15  witness 894.0 ms  prove 6097.1 ms
+[chrome] page memory: 152 MiB
+[chrome] DONE
+chrome ALL c2_18 threads=all: 10 warm runs | median total 6862.0 ms | median prove 6016.4 ms | all proofs verified: true
+All done 11:45:48

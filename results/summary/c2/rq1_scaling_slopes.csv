@@ -1,0 +1,5 @@
+runtime,threads,log2_slope,sizes
+chrome,1,0.9717594452427678,2
+chrome,all,0.9711553656060206,2
+native,1,1.0357158071142911,2
+native,all,1.0284877848903455,2

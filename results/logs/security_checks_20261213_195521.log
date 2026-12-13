@@ -1,0 +1,555 @@
+=== 19:55:21 node scripts/security_selftest.mjs --circuit c1_16
+  PASS  wtns parsed: n8 = 32
+  PASS  wtns parsed: witness count = nVars  65157 vs 65157
+  PASS  witness[0] = 1
+  PASS  corruptWitness changes exactly one byte
+  PASS  pickTargets finds high-entropy witness values  64 picked
+  PASS  scanForTargets finds every target in the witness file itself  64/64
+  PASS  scanForTargets finds nothing in zeroed memory
+  PASS  zkey H section is a whole number of G1 points  65536 points
+  PASS  scalar class random has the intended shape  max < 2^252, zeros 0
+  PASS  scalar class fixed  has the intended shape  max < 2^252, zeros 0
+  PASS  scalar class sparse has the intended shape  max < 2^252, zeros 887
+  PASS  scalar class binary has the intended shape  max < 2^1, zeros 527
+  PASS  scalar class small  has the intended shape  max < 2^32, zeros 0
+  PASS  scalar class equal  has the intended shape  max < 2^251, zeros 0
+  PASS  scalar class zero   has the intended shape  max < 2^1, zeros 1000
+  PASS  random input has the same keys as input.json
+  PASS  random input differs from input.json
+SELFTEST PASSED
+=== 19:55:21 node runner/security_check.mjs --circuit c1_16 --threads 1
+=== B1  c1_16  threads=1  kernel=-  opt=-
+  PASS  proof 1 verifies
+  PASS  proof 2 verifies
+  PASS  two proofs of the same witness differ (fresh r, s each time)
+  PASS  fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)
+  PASS  fixed r,s: public signals identical
+  PASS  fixed r,s: proof verifies
+  PASS  randomness restored after the test hook
+  PASS  invalid witness (first private witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (last witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (first private value): proof rejected
+  memory  witness_calculator witness     0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator qap_A       0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator h_scalars   0/128 values found (0 copies, 2048 MiB scanned)
+  memory  snarkjs_engine     witness   128/128 values found (284 copies, 18 MiB scanned)
+  memory  snarkjs_engine     qap_A       0/128 values found (0 copies, 18 MiB scanned)
+  memory  snarkjs_engine     h_scalars 128/128 values found (128 copies, 18 MiB scanned)
+ALL CHECKS PASSED: B1 c1_16 threads=1 | chrome 154.0.8037.97
+=== T5.1  c1_16  threads=1  kernel=plain  opt=msm
+  PASS  proof 1 verifies
+  PASS  proof 2 verifies
+  PASS  two proofs of the same witness differ (fresh r, s each time)
+  PASS  fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)
+  PASS  fixed r,s: public signals identical
+  PASS  fixed r,s: proof verifies
+  PASS  randomness restored after the test hook
+  PASS  invalid witness (first private witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (last witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (first private value): proof rejected
+  memory  kernel             witness     0/128 values found (0 copies, 34 MiB scanned)
+  memory  kernel             qap_A       0/128 values found (0 copies, 34 MiB scanned)
+  memory  kernel             h_scalars 127/128 values found (254 copies, 34 MiB scanned)
+  memory  witness_calculator witness     0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator qap_A       0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator h_scalars   0/128 values found (0 copies, 2048 MiB scanned)
+  memory  snarkjs_engine     witness     0/128 values found (0 copies, 12 MiB scanned)
+  memory  snarkjs_engine     qap_A       0/128 values found (0 copies, 12 MiB scanned)
+  memory  snarkjs_engine     h_scalars 128/128 values found (128 copies, 12 MiB scanned)
+ALL CHECKS PASSED: T5.1 c1_16 threads=1 | chrome 154.0.8037.97
+=== T5.2  c1_16  threads=1  kernel=wide  opt=msm
+  PASS  proof 1 verifies
+  PASS  proof 2 verifies
+  PASS  two proofs of the same witness differ (fresh r, s each time)
+  PASS  fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)
+  PASS  fixed r,s: public signals identical
+  PASS  fixed r,s: proof verifies
+  PASS  randomness restored after the test hook
+  PASS  invalid witness (first private witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (last witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (first private value): proof rejected
+  memory  kernel             witness     0/128 values found (0 copies, 34 MiB scanned)
+  memory  kernel             qap_A       0/128 values found (0 copies, 34 MiB scanned)
+  memory  kernel             h_scalars 127/128 values found (254 copies, 34 MiB scanned)
+  memory  witness_calculator witness     0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator qap_A       0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator h_scalars   0/128 values found (0 copies, 2048 MiB scanned)
+  memory  snarkjs_engine     witness     0/128 values found (0 copies, 12 MiB scanned)
+  memory  snarkjs_engine     qap_A       0/128 values found (0 copies, 12 MiB scanned)
+  memory  snarkjs_engine     h_scalars 128/128 values found (128 copies, 12 MiB scanned)
+ALL CHECKS PASSED: T5.2 c1_16 threads=1 | chrome 154.0.8037.97
+=== T5.3  c1_16  threads=1  kernel=plain  opt=msm:ba
+  PASS  proof 1 verifies
+  PASS  proof 2 verifies
+  PASS  two proofs of the same witness differ (fresh r, s each time)
+  PASS  fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)
+  PASS  fixed r,s: public signals identical
+  PASS  fixed r,s: proof verifies
+  PASS  randomness restored after the test hook
+  PASS  invalid witness (first private witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (last witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (first private value): proof rejected
+  memory  kernel             witness   128/128 values found (284 copies, 25 MiB scanned)
+  memory  kernel             qap_A       0/128 values found (0 copies, 25 MiB scanned)
+  memory  kernel             h_scalars 127/128 values found (254 copies, 25 MiB scanned)
+  memory  witness_calculator witness     0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator qap_A       0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator h_scalars   0/128 values found (0 copies, 2048 MiB scanned)
+  memory  snarkjs_engine     witness     0/128 values found (0 copies, 12 MiB scanned)
+  memory  snarkjs_engine     qap_A       0/128 values found (0 copies, 12 MiB scanned)
+  memory  snarkjs_engine     h_scalars 128/128 values found (128 copies, 12 MiB scanned)
+ALL CHECKS PASSED: T5.3 c1_16 threads=1 | chrome 154.0.8037.97
+=== T5.4  c1_16  threads=1  kernel=plain  opt=msm:glv
+  PASS  proof 1 verifies
+  PASS  proof 2 verifies
+  PASS  two proofs of the same witness differ (fresh r, s each time)
+  PASS  fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)
+  PASS  fixed r,s: public signals identical
+  PASS  fixed r,s: proof verifies
+  PASS  randomness restored after the test hook
+  PASS  invalid witness (first private witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (last witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (first private value): proof rejected
+  memory  kernel             witness     0/128 values found (0 copies, 65 MiB scanned)
+  memory  kernel             qap_A       0/128 values found (0 copies, 65 MiB scanned)
+  memory  kernel             h_scalars 127/128 values found (254 copies, 65 MiB scanned)
+  memory  witness_calculator witness     0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator qap_A       0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator h_scalars   0/128 values found (0 copies, 2048 MiB scanned)
+  memory  snarkjs_engine     witness     0/128 values found (0 copies, 12 MiB scanned)
+  memory  snarkjs_engine     qap_A       0/128 values found (0 copies, 12 MiB scanned)
+  memory  snarkjs_engine     h_scalars 128/128 values found (128 copies, 12 MiB scanned)
+ALL CHECKS PASSED: T5.4 c1_16 threads=1 | chrome 154.0.8037.97
+=== T4.1  c1_16  threads=1  kernel=plain  opt=ntt
+  PASS  proof 1 verifies
+  PASS  proof 2 verifies
+  PASS  two proofs of the same witness differ (fresh r, s each time)
+  PASS  fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)
+  PASS  fixed r,s: public signals identical
+  PASS  fixed r,s: proof verifies
+  PASS  randomness restored after the test hook
+  PASS  invalid witness (first private witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (last witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (first private value): proof rejected
+  memory  kernel             witness     0/128 values found (0 copies, 8 MiB scanned)
+  memory  kernel             qap_A      88/128 values found (88 copies, 8 MiB scanned)
+  memory  kernel             h_scalars   0/128 values found (0 copies, 8 MiB scanned)
+  memory  witness_calculator witness     0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator qap_A       0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator h_scalars   0/128 values found (0 copies, 2048 MiB scanned)
+  memory  snarkjs_engine     witness   128/128 values found (284 copies, 18 MiB scanned)
+  memory  snarkjs_engine     qap_A       0/128 values found (0 copies, 18 MiB scanned)
+  memory  snarkjs_engine     h_scalars 128/128 values found (128 copies, 18 MiB scanned)
+ALL CHECKS PASSED: T4.1 c1_16 threads=1 | chrome 154.0.8037.97
+=== T3.1  c1_16  threads=1  kernel=plain  opt=qap
+  PASS  proof 1 verifies
+  PASS  proof 2 verifies
+  PASS  two proofs of the same witness differ (fresh r, s each time)
+  PASS  fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)
+  PASS  fixed r,s: public signals identical
+  PASS  fixed r,s: proof verifies
+  PASS  randomness restored after the test hook
+  PASS  invalid witness (first private witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (last witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (first private value): proof rejected
+  memory  kernel             witness     0/128 values found (0 copies, 22 MiB scanned)
+  memory  kernel             qap_A     128/128 values found (548 copies, 22 MiB scanned)
+  memory  kernel             h_scalars 128/128 values found (128 copies, 22 MiB scanned)
+  memory  witness_calculator witness     0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator qap_A       0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator h_scalars   0/128 values found (0 copies, 2048 MiB scanned)
+  memory  snarkjs_engine     witness   128/128 values found (284 copies, 18 MiB scanned)
+  memory  snarkjs_engine     qap_A       0/128 values found (0 copies, 18 MiB scanned)
+  memory  snarkjs_engine     h_scalars 128/128 values found (128 copies, 18 MiB scanned)
+ALL CHECKS PASSED: T3.1 c1_16 threads=1 | chrome 154.0.8037.97
+=== ALL  c1_16  threads=1  kernel=plain  opt=qap,ntt,msm:ba
+  PASS  proof 1 verifies
+  PASS  proof 2 verifies
+  PASS  two proofs of the same witness differ (fresh r, s each time)
+  PASS  fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)
+  PASS  fixed r,s: public signals identical
+  PASS  fixed r,s: proof verifies
+  PASS  randomness restored after the test hook
+  PASS  invalid witness (first private witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (last witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (first private value): proof rejected
+  memory  kernel             witness   128/128 values found (284 copies, 25 MiB scanned)
+  memory  kernel             qap_A       0/128 values found (0 copies, 25 MiB scanned)
+  memory  kernel             h_scalars 127/128 values found (254 copies, 25 MiB scanned)
+  memory  witness_calculator witness     0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator qap_A       0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator h_scalars   0/128 values found (0 copies, 2048 MiB scanned)
+  memory  snarkjs_engine     witness     0/128 values found (0 copies, 3 MiB scanned)
+  memory  snarkjs_engine     qap_A       0/128 values found (0 copies, 3 MiB scanned)
+  memory  snarkjs_engine     h_scalars   0/128 values found (0 copies, 3 MiB scanned)
+ALL CHECKS PASSED: ALL c1_16 threads=1 | chrome 154.0.8037.97
+=== ALL-W  c1_16  threads=1  kernel=wide  opt=qap,ntt,msm:ba
+  PASS  proof 1 verifies
+  PASS  proof 2 verifies
+  PASS  two proofs of the same witness differ (fresh r, s each time)
+  PASS  fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)
+  PASS  fixed r,s: public signals identical
+  PASS  fixed r,s: proof verifies
+  PASS  randomness restored after the test hook
+  PASS  invalid witness (first private witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (last witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (first private value): proof rejected
+  memory  kernel             witness   128/128 values found (284 copies, 25 MiB scanned)
+  memory  kernel             qap_A       0/128 values found (0 copies, 25 MiB scanned)
+  memory  kernel             h_scalars 127/128 values found (254 copies, 25 MiB scanned)
+  memory  witness_calculator witness     0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator qap_A       0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator h_scalars   0/128 values found (0 copies, 2048 MiB scanned)
+  memory  snarkjs_engine     witness     0/128 values found (0 copies, 3 MiB scanned)
+  memory  snarkjs_engine     qap_A       0/128 values found (0 copies, 3 MiB scanned)
+  memory  snarkjs_engine     h_scalars   0/128 values found (0 copies, 3 MiB scanned)
+ALL CHECKS PASSED: ALL-W c1_16 threads=1 | chrome 154.0.8037.97
+=== ALL-Z  c1_16  threads=1  kernel=plain-wipe  opt=qap,ntt,msm:ba
+  PASS  proof 1 verifies
+  PASS  proof 2 verifies
+  PASS  two proofs of the same witness differ (fresh r, s each time)
+  PASS  fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)
+  PASS  fixed r,s: public signals identical
+  PASS  fixed r,s: proof verifies
+  PASS  randomness restored after the test hook
+  PASS  invalid witness (first private witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (last witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (first private value): proof rejected
+  memory  kernel             witness     0/128 values found (0 copies, 25 MiB scanned)
+  memory  kernel             qap_A       0/128 values found (0 copies, 25 MiB scanned)
+  memory  kernel             h_scalars   0/128 values found (0 copies, 25 MiB scanned)
+  memory  witness_calculator witness     0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator qap_A       0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator h_scalars   0/128 values found (0 copies, 2048 MiB scanned)
+  memory  snarkjs_engine     witness     0/128 values found (0 copies, 3 MiB scanned)
+  memory  snarkjs_engine     qap_A       0/128 values found (0 copies, 3 MiB scanned)
+  memory  snarkjs_engine     h_scalars   0/128 values found (0 copies, 3 MiB scanned)
+ALL CHECKS PASSED: ALL-Z c1_16 threads=1 | chrome 154.0.8037.97
+
+SECURITY CHECKS: all configurations passed
+=== 20:12:51 node runner/security_check.mjs --circuit c1_16 --threads all
+=== B1  c1_16  threads=all  kernel=-  opt=-
+  PASS  proof 1 verifies
+  PASS  proof 2 verifies
+  PASS  two proofs of the same witness differ (fresh r, s each time)
+  PASS  fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)
+  PASS  fixed r,s: public signals identical
+  PASS  fixed r,s: proof verifies
+  PASS  randomness restored after the test hook
+  PASS  invalid witness (first private witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (last witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (first private value): proof rejected
+  memory  witness_calculator witness     0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator qap_A       0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator h_scalars   0/128 values found (0 copies, 2048 MiB scanned)
+  memory  snarkjs_engine     witness     0/128 values found (0 copies, 2 MiB scanned)
+  memory  snarkjs_engine     qap_A       0/128 values found (0 copies, 2 MiB scanned)
+  memory  snarkjs_engine     h_scalars   0/128 values found (0 copies, 2 MiB scanned)
+ALL CHECKS PASSED: B1 c1_16 threads=all | chrome 154.0.8037.97
+=== T5.1  c1_16  threads=all  kernel=threads  opt=msm
+  PASS  proof 1 verifies
+  PASS  proof 2 verifies
+  PASS  two proofs of the same witness differ (fresh r, s each time)
+  PASS  fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)
+  PASS  fixed r,s: public signals identical
+  PASS  fixed r,s: proof verifies
+  PASS  randomness restored after the test hook
+  PASS  invalid witness (first private witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (last witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (first private value): proof rejected
+  memory  kernel             witness     0/128 values found (0 copies, 52 MiB scanned)
+  memory  kernel             qap_A       0/128 values found (0 copies, 52 MiB scanned)
+  memory  kernel             h_scalars 128/128 values found (256 copies, 52 MiB scanned)
+  memory  witness_calculator witness     0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator qap_A       0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator h_scalars   0/128 values found (0 copies, 2048 MiB scanned)
+  memory  snarkjs_engine     witness     0/128 values found (0 copies, 2 MiB scanned)
+  memory  snarkjs_engine     qap_A       0/128 values found (0 copies, 2 MiB scanned)
+  memory  snarkjs_engine     h_scalars   0/128 values found (0 copies, 2 MiB scanned)
+ALL CHECKS PASSED: T5.1 c1_16 threads=all | chrome 154.0.8037.97
+=== T5.2  c1_16  threads=all  kernel=threads-wide  opt=msm
+  PASS  proof 1 verifies
+  PASS  proof 2 verifies
+  PASS  two proofs of the same witness differ (fresh r, s each time)
+  PASS  fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)
+  PASS  fixed r,s: public signals identical
+  PASS  fixed r,s: proof verifies
+  PASS  randomness restored after the test hook
+  PASS  invalid witness (first private witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (last witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (first private value): proof rejected
+  memory  kernel             witness     0/128 values found (0 copies, 52 MiB scanned)
+  memory  kernel             qap_A       0/128 values found (0 copies, 52 MiB scanned)
+  memory  kernel             h_scalars 128/128 values found (256 copies, 52 MiB scanned)
+  memory  witness_calculator witness     0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator qap_A       0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator h_scalars   0/128 values found (0 copies, 2048 MiB scanned)
+  memory  snarkjs_engine     witness     0/128 values found (0 copies, 2 MiB scanned)
+  memory  snarkjs_engine     qap_A       0/128 values found (0 copies, 2 MiB scanned)
+  memory  snarkjs_engine     h_scalars   0/128 values found (0 copies, 2 MiB scanned)
+ALL CHECKS PASSED: T5.2 c1_16 threads=all | chrome 154.0.8037.97
+=== T5.3  c1_16  threads=all  kernel=threads  opt=msm:ba
+  PASS  proof 1 verifies
+  PASS  proof 2 verifies
+  PASS  two proofs of the same witness differ (fresh r, s each time)
+  PASS  fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)
+  PASS  fixed r,s: public signals identical
+  PASS  fixed r,s: proof verifies
+  PASS  randomness restored after the test hook
+  PASS  invalid witness (first private witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (last witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (first private value): proof rejected
+  memory  kernel             witness   128/128 values found (284 copies, 35 MiB scanned)
+  memory  kernel             qap_A       0/128 values found (0 copies, 35 MiB scanned)
+  memory  kernel             h_scalars 128/128 values found (256 copies, 35 MiB scanned)
+  memory  witness_calculator witness     0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator qap_A       0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator h_scalars   0/128 values found (0 copies, 2048 MiB scanned)
+  memory  snarkjs_engine     witness     0/128 values found (0 copies, 2 MiB scanned)
+  memory  snarkjs_engine     qap_A       0/128 values found (0 copies, 2 MiB scanned)
+  memory  snarkjs_engine     h_scalars   0/128 values found (0 copies, 2 MiB scanned)
+ALL CHECKS PASSED: T5.3 c1_16 threads=all | chrome 154.0.8037.97
+=== T5.4  c1_16  threads=all  kernel=threads  opt=msm:glv
+  PASS  proof 1 verifies
+  PASS  proof 2 verifies
+  PASS  two proofs of the same witness differ (fresh r, s each time)
+  PASS  fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)
+  PASS  fixed r,s: public signals identical
+  PASS  fixed r,s: proof verifies
+  PASS  randomness restored after the test hook
+  PASS  invalid witness (first private witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (last witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (first private value): proof rejected
+  memory  kernel             witness     0/128 values found (0 copies, 73 MiB scanned)
+  memory  kernel             qap_A       0/128 values found (0 copies, 73 MiB scanned)
+  memory  kernel             h_scalars 128/128 values found (256 copies, 73 MiB scanned)
+  memory  witness_calculator witness     0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator qap_A       0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator h_scalars   0/128 values found (0 copies, 2048 MiB scanned)
+  memory  snarkjs_engine     witness     0/128 values found (0 copies, 2 MiB scanned)
+  memory  snarkjs_engine     qap_A       0/128 values found (0 copies, 2 MiB scanned)
+  memory  snarkjs_engine     h_scalars   0/128 values found (0 copies, 2 MiB scanned)
+ALL CHECKS PASSED: T5.4 c1_16 threads=all | chrome 154.0.8037.97
+=== T4.1  c1_16  threads=all  kernel=plain  opt=ntt
+  PASS  proof 1 verifies
+  PASS  proof 2 verifies
+  PASS  two proofs of the same witness differ (fresh r, s each time)
+  PASS  fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)
+  PASS  fixed r,s: public signals identical
+  PASS  fixed r,s: proof verifies
+  PASS  randomness restored after the test hook
+  PASS  invalid witness (first private witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (last witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (first private value): proof rejected
+  memory  kernel             witness     0/128 values found (0 copies, 8 MiB scanned)
+  memory  kernel             qap_A      88/128 values found (88 copies, 8 MiB scanned)
+  memory  kernel             h_scalars   0/128 values found (0 copies, 8 MiB scanned)
+  memory  witness_calculator witness     0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator qap_A       0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator h_scalars   0/128 values found (0 copies, 2048 MiB scanned)
+  memory  snarkjs_engine     witness     0/128 values found (0 copies, 2 MiB scanned)
+  memory  snarkjs_engine     qap_A       0/128 values found (0 copies, 2 MiB scanned)
+  memory  snarkjs_engine     h_scalars   0/128 values found (0 copies, 2 MiB scanned)
+ALL CHECKS PASSED: T4.1 c1_16 threads=all | chrome 154.0.8037.97
+=== T4.2  c1_16  threads=all  kernel=threads  opt=ntt
+  PASS  proof 1 verifies
+  PASS  proof 2 verifies
+  PASS  two proofs of the same witness differ (fresh r, s each time)
+  PASS  fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)
+  PASS  fixed r,s: public signals identical
+  PASS  fixed r,s: proof verifies
+  PASS  randomness restored after the test hook
+  PASS  invalid witness (first private witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (last witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (first private value): proof rejected
+  memory  kernel             witness     0/128 values found (0 copies, 17 MiB scanned)
+  memory  kernel             qap_A      88/128 values found (88 copies, 17 MiB scanned)
+  memory  kernel             h_scalars   0/128 values found (0 copies, 17 MiB scanned)
+  memory  witness_calculator witness     0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator qap_A       0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator h_scalars   0/128 values found (0 copies, 2048 MiB scanned)
+  memory  snarkjs_engine     witness     0/128 values found (0 copies, 2 MiB scanned)
+  memory  snarkjs_engine     qap_A       0/128 values found (0 copies, 2 MiB scanned)
+  memory  snarkjs_engine     h_scalars   0/128 values found (0 copies, 2 MiB scanned)
+ALL CHECKS PASSED: T4.2 c1_16 threads=all | chrome 154.0.8037.97
+=== T3.1  c1_16  threads=all  kernel=plain  opt=qap
+  PASS  proof 1 verifies
+  PASS  proof 2 verifies
+  PASS  two proofs of the same witness differ (fresh r, s each time)
+  PASS  fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)
+  PASS  fixed r,s: public signals identical
+  PASS  fixed r,s: proof verifies
+  PASS  randomness restored after the test hook
+  PASS  invalid witness (first private witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (last witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (first private value): proof rejected
+  memory  kernel             witness     0/128 values found (0 copies, 22 MiB scanned)
+  memory  kernel             qap_A     128/128 values found (548 copies, 22 MiB scanned)
+  memory  kernel             h_scalars 128/128 values found (128 copies, 22 MiB scanned)
+  memory  witness_calculator witness     0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator qap_A       0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator h_scalars   0/128 values found (0 copies, 2048 MiB scanned)
+  memory  snarkjs_engine     witness     0/128 values found (0 copies, 2 MiB scanned)
+  memory  snarkjs_engine     qap_A       0/128 values found (0 copies, 2 MiB scanned)
+  memory  snarkjs_engine     h_scalars   0/128 values found (0 copies, 2 MiB scanned)
+ALL CHECKS PASSED: T3.1 c1_16 threads=all | chrome 154.0.8037.97
+=== T3.2  c1_16  threads=all  kernel=threads  opt=qap
+  PASS  proof 1 verifies
+  PASS  proof 2 verifies
+  PASS  two proofs of the same witness differ (fresh r, s each time)
+  PASS  fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)
+  PASS  fixed r,s: public signals identical
+  PASS  fixed r,s: proof verifies
+  PASS  randomness restored after the test hook
+  PASS  invalid witness (first private witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (last witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (first private value): proof rejected
+  memory  kernel             witness     0/128 values found (0 copies, 32 MiB scanned)
+  memory  kernel             qap_A     128/128 values found (548 copies, 32 MiB scanned)
+  memory  kernel             h_scalars 128/128 values found (128 copies, 32 MiB scanned)
+  memory  witness_calculator witness     0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator qap_A       0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator h_scalars   0/128 values found (0 copies, 2048 MiB scanned)
+  memory  snarkjs_engine     witness     0/128 values found (0 copies, 2 MiB scanned)
+  memory  snarkjs_engine     qap_A       0/128 values found (0 copies, 2 MiB scanned)
+  memory  snarkjs_engine     h_scalars   0/128 values found (0 copies, 2 MiB scanned)
+ALL CHECKS PASSED: T3.2 c1_16 threads=all | chrome 154.0.8037.97
+=== ALL  c1_16  threads=all  kernel=threads  opt=qap,ntt,msm:ba
+  PASS  proof 1 verifies
+  PASS  proof 2 verifies
+  PASS  two proofs of the same witness differ (fresh r, s each time)
+  PASS  fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)
+  PASS  fixed r,s: public signals identical
+  PASS  fixed r,s: proof verifies
+  PASS  randomness restored after the test hook
+  PASS  invalid witness (first private witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (last witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (first private value): proof rejected
+  memory  kernel             witness   128/128 values found (284 copies, 35 MiB scanned)
+  memory  kernel             qap_A       0/128 values found (0 copies, 35 MiB scanned)
+  memory  kernel             h_scalars 128/128 values found (256 copies, 35 MiB scanned)
+  memory  witness_calculator witness     0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator qap_A       0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator h_scalars   0/128 values found (0 copies, 2048 MiB scanned)
+  memory  snarkjs_engine     witness     0/128 values found (0 copies, 2 MiB scanned)
+  memory  snarkjs_engine     qap_A       0/128 values found (0 copies, 2 MiB scanned)
+  memory  snarkjs_engine     h_scalars   0/128 values found (0 copies, 2 MiB scanned)
+ALL CHECKS PASSED: ALL c1_16 threads=all | chrome 154.0.8037.97
+=== ALL-W  c1_16  threads=all  kernel=threads-wide  opt=qap,ntt,msm:ba
+  PASS  proof 1 verifies
+  PASS  proof 2 verifies
+  PASS  two proofs of the same witness differ (fresh r, s each time)
+  PASS  fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)
+  PASS  fixed r,s: public signals identical
+  PASS  fixed r,s: proof verifies
+  PASS  randomness restored after the test hook
+  PASS  invalid witness (first private witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (last witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (first private value): proof rejected
+  memory  kernel             witness   128/128 values found (284 copies, 35 MiB scanned)
+  memory  kernel             qap_A       0/128 values found (0 copies, 35 MiB scanned)
+  memory  kernel             h_scalars 128/128 values found (256 copies, 35 MiB scanned)
+  memory  witness_calculator witness     0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator qap_A       0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator h_scalars   0/128 values found (0 copies, 2048 MiB scanned)
+  memory  snarkjs_engine     witness     0/128 values found (0 copies, 2 MiB scanned)
+  memory  snarkjs_engine     qap_A       0/128 values found (0 copies, 2 MiB scanned)
+  memory  snarkjs_engine     h_scalars   0/128 values found (0 copies, 2 MiB scanned)
+ALL CHECKS PASSED: ALL-W c1_16 threads=all | chrome 154.0.8037.97
+=== ALL-Z  c1_16  threads=all  kernel=threads-wipe  opt=qap,ntt,msm:ba
+  PASS  proof 1 verifies
+  PASS  proof 2 verifies
+  PASS  two proofs of the same witness differ (fresh r, s each time)
+  PASS  fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)
+  PASS  fixed r,s: public signals identical
+  PASS  fixed r,s: proof verifies
+  PASS  randomness restored after the test hook
+  PASS  invalid witness (first private witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (last witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (first private value): proof rejected
+  memory  kernel             witness     0/128 values found (0 copies, 36 MiB scanned)
+  memory  kernel             qap_A       0/128 values found (0 copies, 36 MiB scanned)
+  memory  kernel             h_scalars   0/128 values found (0 copies, 36 MiB scanned)
+  memory  witness_calculator witness     0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator qap_A       0/128 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator h_scalars   0/128 values found (0 copies, 2048 MiB scanned)
+  memory  snarkjs_engine     witness     0/128 values found (0 copies, 2 MiB scanned)
+  memory  snarkjs_engine     qap_A       0/128 values found (0 copies, 2 MiB scanned)
+  memory  snarkjs_engine     h_scalars   0/128 values found (0 copies, 2 MiB scanned)
+ALL CHECKS PASSED: ALL-Z c1_16 threads=all | chrome 154.0.8037.97
+
+SECURITY CHECKS: all configurations passed
+=== 20:25:22 node runner/security_check.mjs --circuit c2_16 --threads 1 --configs B1,ALL,ALL-W,ALL-Z
+=== B1  c2_16  threads=1  kernel=-  opt=-
+  PASS  proof 1 verifies
+  PASS  proof 2 verifies
+  PASS  two proofs of the same witness differ (fresh r, s each time)
+  PASS  fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)
+  PASS  fixed r,s: public signals identical
+  PASS  fixed r,s: proof verifies
+  PASS  randomness restored after the test hook
+  PASS  invalid witness (first private witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (last witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (first private value): proof rejected
+  memory  witness_calculator qap_A       0/2 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator h_scalars   0/128 values found (0 copies, 2048 MiB scanned)
+  memory  snarkjs_engine     qap_A       2/2 values found (23 copies, 17 MiB scanned)
+  memory  snarkjs_engine     h_scalars 128/128 values found (128 copies, 17 MiB scanned)
+ALL CHECKS PASSED: B1 c2_16 threads=1 | chrome 154.0.8037.97
+=== ALL  c2_16  threads=1  kernel=plain  opt=qap,ntt,msm:ba
+  PASS  proof 1 verifies
+  PASS  proof 2 verifies
+  PASS  two proofs of the same witness differ (fresh r, s each time)
+  PASS  fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)
+  PASS  fixed r,s: public signals identical
+  PASS  fixed r,s: proof verifies
+  PASS  randomness restored after the test hook
+  PASS  invalid witness (first private witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (last witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (first private value): proof rejected
+  memory  kernel             qap_A       2/2 values found (26066 copies, 27 MiB scanned)
+  memory  kernel             h_scalars 127/128 values found (254 copies, 27 MiB scanned)
+  memory  witness_calculator qap_A       0/2 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator h_scalars   0/128 values found (0 copies, 2048 MiB scanned)
+  memory  snarkjs_engine     qap_A       2/2 values found (20 copies, 3 MiB scanned)
+  memory  snarkjs_engine     h_scalars   0/128 values found (0 copies, 3 MiB scanned)
+ALL CHECKS PASSED: ALL c2_16 threads=1 | chrome 154.0.8037.97
+=== ALL-W  c2_16  threads=1  kernel=wide  opt=qap,ntt,msm:ba
+  PASS  proof 1 verifies
+  PASS  proof 2 verifies
+  PASS  two proofs of the same witness differ (fresh r, s each time)
+  PASS  fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)
+  PASS  fixed r,s: public signals identical
+  PASS  fixed r,s: proof verifies
+  PASS  randomness restored after the test hook
+  PASS  invalid witness (first private witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (last witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (first private value): proof rejected
+  memory  kernel             qap_A       2/2 values found (26066 copies, 27 MiB scanned)
+  memory  kernel             h_scalars 127/128 values found (254 copies, 27 MiB scanned)
+  memory  witness_calculator qap_A       0/2 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator h_scalars   0/128 values found (0 copies, 2048 MiB scanned)
+  memory  snarkjs_engine     qap_A       2/2 values found (20 copies, 3 MiB scanned)
+  memory  snarkjs_engine     h_scalars   0/128 values found (0 copies, 3 MiB scanned)
+ALL CHECKS PASSED: ALL-W c2_16 threads=1 | chrome 154.0.8037.97
+=== ALL-Z  c2_16  threads=1  kernel=plain-wipe  opt=qap,ntt,msm:ba
+  PASS  proof 1 verifies
+  PASS  proof 2 verifies
+  PASS  two proofs of the same witness differ (fresh r, s each time)
+  PASS  fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)
+  PASS  fixed r,s: public signals identical
+  PASS  fixed r,s: proof verifies
+  PASS  randomness restored after the test hook
+  PASS  invalid witness (first private witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (last witness value): same verdict as stock SnarkJS  stock=false optimised=false
+  PASS  invalid witness (first private value): proof rejected
+  memory  kernel             qap_A       2/2 values found (5 copies, 27 MiB scanned)
+  memory  kernel             h_scalars   0/128 values found (0 copies, 27 MiB scanned)
+  memory  witness_calculator qap_A       0/2 values found (0 copies, 2048 MiB scanned)
+  memory  witness_calculator h_scalars   0/128 values found (0 copies, 2048 MiB scanned)
+  memory  snarkjs_engine     qap_A       2/2 values found (20 copies, 3 MiB scanned)
+  memory  snarkjs_engine     h_scalars   0/128 values found (0 copies, 3 MiB scanned)
+ALL CHECKS PASSED: ALL-Z c2_16 threads=1 | chrome 154.0.8037.97
+
+SECURITY CHECKS: all configurations passed
+Done 20:28:06. Next: python analysis/analyze_security.py

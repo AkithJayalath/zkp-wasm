@@ -1,0 +1,28 @@
+=== 22:22:24 node runner/deploy_check.mjs --circuit c1_16
+=== cross-origin isolation ON  | wide-arithmetic flag ON 
+  threads       loads (threads)
+  wide          loads (wide-arithmetic)
+  threads-wide  loads (threads+wide-arithmetic)
+  plain         loads (plain)
+  fallback picks threads-wide; its proof verifies: true
+=== cross-origin isolation ON  | wide-arithmetic flag OFF
+  threads       loads (threads)
+  wide          does not load: WebAssembly.instantiateStreaming(): Compiling function #1:"<zkp_kernels[b730f53019a9ec84]::msm_ba::Buckets..." failed: Invalid opcode 0xfc14 (enable with --wasm-wide_arithmetic) @+2365
+  threads-wide  does not load: WebAssembly.instantiateStreaming(): Compiling function #11:"<ark_ec[8cb115df9472bbfd]::models::short_weiers..." failed: Invalid opcode 0xfc14 (enable with --wasm-wide_arithmetic) @+3748
+  plain         loads (plain)
+  fallback picks threads because: browser rejects wide-arithmetic WASM: no wide multiply; its proof verifies: true
+=== cross-origin isolation OFF | wide-arithmetic flag ON 
+  threads       does not load: Failed to execute 'postMessage' on 'Worker': SharedArrayBuffer transfer requires self.crossOriginIsolated.
+  wide          loads (wide-arithmetic)
+  threads-wide  does not load: Failed to execute 'postMessage' on 'Worker': SharedArrayBuffer transfer requires self.crossOriginIsolated.
+  plain         loads (plain)
+  fallback picks wide because: no cross-origin isolation (SharedArrayBuffer unavailable): no thread pool; its proof verifies: true
+=== cross-origin isolation OFF | wide-arithmetic flag OFF
+  threads       does not load: Failed to execute 'postMessage' on 'Worker': SharedArrayBuffer transfer requires self.crossOriginIsolated.
+  wide          does not load: WebAssembly.instantiateStreaming(): Compiling function #1:"<zkp_kernels[b730f53019a9ec84]::msm_ba::Buckets..." failed: Invalid opcode 0xfc14 (enable with --wasm-wide_arithmetic) @+2365
+  threads-wide  does not load: WebAssembly.instantiateStreaming(): Compiling function #11:"<ark_ec[8cb115df9472bbfd]::models::short_weiers..." failed: Invalid opcode 0xfc14 (enable with --wasm-wide_arithmetic) @+3748
+  plain         loads (plain)
+  fallback picks plain because: no cross-origin isolation (SharedArrayBuffer unavailable): no thread pool; browser rejects wide-arithmetic WASM: no wide multiply; its proof verifies: true
+
+DEPLOYMENT CHECK: the fallback proved correctly in every setting
+Done 22:22:51. Next: python analysis/analyze_security.py

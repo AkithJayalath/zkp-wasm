@@ -57,3 +57,24 @@ WASM call · T3.2 QAP on the pool · ALL best of each together · ALL-W ALL with
 set in `BEST_MSM` at the top of `runner/configs.mjs` (chosen at Gate 2b).
 Optimised runs go to `results/raw/chrome_opt.jsonl` with a `config` field.
 Wide-arithmetic builds run Chrome with `--js-flags=--experimental-wasm-wide-arithmetic`.
+
+## Security evaluation (runbook 2, week 9)
+
+Checks what the optimisations change for security; the reasoning and code review are in
+`docs/security_review.md`.
+
+| Step | Command |
+| --- | --- |
+| Build the zero-on-free kernels (ALL-Z) | `bash scripts/build_kernels.sh plain-wipe threads-wipe` |
+| Unit tests incl. edge-case scalars, with and without wiping | `(cd kernels && cargo test --release --lib && cargo test --release --lib --features wipe)` |
+| Helper self-test (Node) | `node scripts/security_selftest.mjs --circuit c1_16` |
+| Correctness / zero-knowledge checks + memory residue | `bash scripts/run_security.sh checks` |
+| Deployment settings + build fallback | `bash scripts/run_security.sh deploy` |
+| Timing side channel, MSM level (benchmark mode) | `bash scripts/run_security.sh msm` |
+| Timing side channel, whole proof (benchmark mode) | `bash scripts/run_security.sh prove` |
+| Cost of memory wiping, ALL vs ALL-Z (benchmark mode) | `bash scripts/run_security.sh overhead` |
+| Dependency audit | `(cd kernels && cargo audit)` and `npm audit --omit=dev` |
+| Tables + figures | `python analysis/analyze_security.py` |
+
+Results: `results/raw/security_*.jsonl`, `sc_*.jsonl` → `results/summary/security/`, `results/figures/security/`.
+ALL-Z = ALL built with the `wipe` feature; security runs never write to `chrome_opt.jsonl`.

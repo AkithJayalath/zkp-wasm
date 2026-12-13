@@ -13,6 +13,9 @@ default = []
 # Shared-memory thread pool: rayon + arkworks parallel code paths.
 # In the browser this needs wasm-bindgen-rayon and a std rebuilt with atomics (see scripts/build_kernels.sh).
 threads = ["dep:rayon", "dep:wasm-bindgen-rayon", "ark-ec/parallel", "ark-ff/parallel", "ark-poly/parallel", "ark-std/parallel"]
+# Security evaluation: zero every heap block before it is freed (src/wipe_alloc.rs).
+# Used only by the *-wipe builds (ALL-Z); the RQ3/RQ4 builds do not enable it.
+wipe = []
 
 [dependencies]
 ark-bn254 = { version = "0.5", default-features = false, features = ["curve"] }

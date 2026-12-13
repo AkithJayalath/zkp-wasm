@@ -10,6 +10,8 @@
 #   simd          + 128-bit SIMD                        per-operation benchmark only
 #   threads       + shared-memory thread pool           T4.2, T3.2, all-core T5.1, ALL
 #   threads-wide  + thread pool + wide arithmetic       all-core T5.2, ALL-W
+#   plain-wipe    plain   + zero-on-free heap            security evaluation (ALL-Z, 1 thread)
+#   threads-wipe  threads + zero-on-free heap            security evaluation (ALL-Z, all cores)
 # Native builds go to kernels/target*/release/ :
 #   native_kernels / micro            1 thread (N-K, 1-thread reference)
 #   native_kernels (threads)          rayon on all cores (N-K, all-core reference)
@@ -60,6 +62,8 @@ for b in $BUILDS; do
     simd)         wasm_build simd "$PLAIN_FLAGS -C target-feature=+simd128" ;;
     threads)      wasm_build threads "$THREAD_FLAGS" --features threads -Z build-std=panic_abort,std ;;
     threads-wide) wasm_build threads-wide "$THREAD_FLAGS -C target-feature=+wide-arithmetic" --features threads -Z build-std=panic_abort,std ;;
+    plain-wipe)   wasm_build plain-wipe "$PLAIN_FLAGS" --features wipe ;;
+    threads-wipe) wasm_build threads-wipe "$THREAD_FLAGS" --features threads,wipe -Z build-std=panic_abort,std ;;
     native)
       echo "=== [native] 1-thread and all-core binaries"
       (cd "$K" && cargo build --release --bins && cargo build --release --bins --features threads --target-dir target-threads) ;;
@@ -67,5 +71,6 @@ for b in $BUILDS; do
   esac
 done
 
-{ echo "built: $(date -Iseconds)"; (cd "$K" && rustc --version); wasm-bindgen --version; echo "builds: $BUILDS"; } > "$OUTROOT/BUILD_INFO.txt"
+# Append, so building the security builds later does not hide what the RQ3/RQ4 builds were.
+{ echo "built: $(date -Iseconds)"; (cd "$K" && rustc --version); wasm-bindgen --version; echo "builds: $BUILDS"; echo; } >> "$OUTROOT/BUILD_INFO.txt"
 cat "$OUTROOT/BUILD_INFO.txt"

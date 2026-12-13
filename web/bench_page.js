@@ -21,6 +21,7 @@
     builds: q.get("builds") || "",
     iters: q.get("iters") || "",
     reps: q.get("reps") || "",
+    params: Object.fromEntries(q.entries()),   // everything, for the security worker
   };
   window.__benchDone = false;
   window.__benchError = null;
@@ -47,7 +48,8 @@
 
   // S0 part 1: worker start-up (create the worker and load snarkjs into it)
   const t0 = performance.now();
-  const worker = new Worker("/web/bench_worker.js");
+  // Security evaluation modes (sec-*) run in their own worker; the benchmark worker is unchanged.
+  const worker = new Worker(cfg.mode.startsWith("sec") ? `/web/security_worker.js?mode=${cfg.mode}` : "/web/bench_worker.js");
   let workerStartMs = null;
 
   worker.onmessage = async (ev) => {

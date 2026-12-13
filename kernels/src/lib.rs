@@ -27,6 +27,9 @@ use rayon::prelude::*;
 
 pub mod msm_ba;
 
+#[cfg(feature = "wipe")]
+mod wipe_alloc;
+
 pub const N8: usize = 32;
 
 // ---------------------------------------------------------------------------
@@ -407,6 +410,7 @@ mod wasm {
         if cfg!(feature = "threads") { f.push("threads"); }
         if cfg!(target_feature = "wide-arithmetic") { f.push("wide-arithmetic"); }
         if cfg!(target_feature = "simd128") { f.push("simd128"); }
+        if cfg!(feature = "wipe") { f.push("wipe"); }
         if f.is_empty() { "plain".into() } else { f.join("+") }
     }
 }
@@ -458,6 +462,32 @@ mod tests {
     fn g2_matches_arkworks() {
         for &n in &[1usize, 8, 100, 3000] {
             check::<ark_bn254::g2::Config>(n, true);
+        }
+    }
+
+    /// Security evaluation: the scalar distributions used in the timing experiment
+    /// (runner/sidechannel.mjs) must give exactly arkworks' result with every algorithm.
+    #[test]
+    fn edge_scalar_classes_match_arkworks() {
+        let mut rng = test_rng();
+        let n = 6000;
+        let bases: Vec<G1Affine> = (0..n).map(|_| G1Projective::rand(&mut rng).into_affine()).collect();
+        let rnd = |rng: &mut _| Fr::rand(rng).into_bigint();
+        let r_minus_1 = (-Fr::from(1u64)).into_bigint();
+        let one_rand = rnd(&mut rng);
+        let classes: Vec<(&str, Vec<BigInt<4>>)> = vec![
+            ("zero", vec![BigInt::from(0u64); n]),
+            ("one", vec![BigInt::from(1u64); n]),
+            ("r-1", vec![r_minus_1; n]),
+            ("binary", (0..n).map(|i| BigInt::from((i as u64 * 2654435761) >> 7 & 1)).collect()),
+            ("small", (0..n).map(|i| BigInt::from((i as u64).wrapping_mul(2654435761) & 0xffff_ffff)).collect()),
+            ("sparse", (0..n).map(|i| if i % 10 == 0 { rnd(&mut rng) } else { BigInt::from(0u64) }).collect()),
+            ("equal", vec![one_rand; n]),
+        ];
+        for (name, ks) in classes {
+            let want = G1Projective::msm_bigint(&bases, &ks);
+            assert_eq!(msm_ba::msm_ba(&bases, &ks), want, "batch-affine, class {name}");
+            assert_eq!(msm_ba::msm_ba_glv(&bases, &ks), want, "batch-affine+GLV, class {name}");
         }
     }
 

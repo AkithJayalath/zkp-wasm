@@ -28,6 +28,8 @@ export const CONFIGS = {
   "T3.1":  { "1": { kernel: "plain",        opt: "qap" },         all: { kernel: "plain",        opt: "qap" } },
   "T3.2":  {                                                      all: { kernel: "threads",      opt: "qap" } },
   "ALL":   { "1": { kernel: "plain",        opt: `qap,ntt,${BEST_MSM}` }, all: { kernel: "threads",      opt: `qap,ntt,${BEST_MSM}` } },
+  // Security evaluation only: ALL built with the zero-on-free heap (kernels feature "wipe").
+  "ALL-Z": { "1": { kernel: "plain-wipe",   opt: `qap,ntt,${BEST_MSM}` }, all: { kernel: "threads-wipe", opt: `qap,ntt,${BEST_MSM}` } },
   "ALL-W": { "1": { kernel: "wide",         opt: `qap,ntt,${BEST_MSM}` }, all: { kernel: "threads-wide", opt: `qap,ntt,${BEST_MSM}` } },
 };
 

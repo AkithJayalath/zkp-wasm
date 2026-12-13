@@ -21,7 +21,8 @@ const meta = readJson(circuitFiles(cfg.circuit).meta);
 const configId = args.config || null;
 const { kernel, opt } = configId ? resolveConfig(configId, cfg.threads) : { kernel: "", opt: "" };
 const flags = browserFlags(kernel);
-const out = path.join(ROOT, "results/raw", configId ? "chrome_opt.jsonl" : "chrome.jsonl");
+// --out <file> writes elsewhere (security evaluation), so RQ3/RQ4 data stay untouched.
+const out = path.join(ROOT, "results/raw", args.out || (configId ? "chrome_opt.jsonl" : "chrome.jsonl"));
 const batch = newBatchId();
 const label = `chrome ${configId || ""} ${cfg.circuit} threads=${cfg.threads}`.replace(/\s+/g, " ");
 const base = {

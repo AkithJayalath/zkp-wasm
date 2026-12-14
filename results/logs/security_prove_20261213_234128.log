@@ -1,0 +1,19 @@
+=== 23:41:28 node runner/sidechannel.mjs --level prove --circuit c1_16 --samples 50 --classes fixed,random
+all proofs verified: true
+
+c1_16 threads=1: median prove time (ms), fixed vs other input classes (Welch t; |t| > 4.5 = detectable)
+  B1     fixed 16062.2  random 16057.6 (t=0.1)
+  T5.1   fixed 12701.0  random 12732.9 (t=7.6)
+  T5.3   fixed 9274.8  random 9299.4 (t=7.3)
+  T5.4   fixed 9021.0  random 9050.3 (t=7.4)
+  ALL    fixed 8352.6  random 8365.0 (t=5.6)
+=== 01:17:06 node runner/sidechannel.mjs --level prove --circuit c2_16 --samples 50 --classes fixed,random,zeros
+all proofs verified: true
+
+c2_16 threads=1: median prove time (ms), fixed vs other input classes (Welch t; |t| > 4.5 = detectable)
+  B1     fixed 5992.2  random 5995.0 (t=0.8)  zeros 5969.9 (t=-7.1)
+  T5.1   fixed 4841.7  random 4861.7 (t=6.2)  zeros 4840.9 (t=-0.4)
+  T5.3   fixed 3892.8  random 3905.7 (t=5.3)  zeros 3886.4 (t=-2.9)
+  T5.4   fixed 4178.8  random 4202.9 (t=9.1)  zeros 4179.3 (t=-0.0)
+  ALL    fixed 2739.3  random 2747.8 (t=11.5)  zeros 2723.5 (t=-26.4)
+Done 02:14:01. Next: python analysis/analyze_security.py

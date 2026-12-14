@@ -265,13 +265,16 @@ async function runProve(cfg) {
   let done = 0;
   for (const [it, cls] of plan) {
     const input = lib.makeInput(cls, c.input);
+    // Every class takes exactly the same path: the witness is computed right before each
+    // proof, also for "fixed". (Reusing one precomputed fixed witness made the other classes
+    // run straight after a fresh witness calculation, a procedure difference, not a secret one.)
     const t0 = performance.now();
-    const w = cls === "fixed" ? fixedW : await witness(c, input);
-    const witness_ms = cls === "fixed" ? null : performance.now() - t0;
+    const w = await witness(c, input);
+    const witness_ms = performance.now() - t0;
     const t1 = performance.now();
     const r = await prove(c, w, threads, optOf(it));
     const prove_ms = performance.now() - t1;
-    const rec = { config: it.config, cls, prove_ms, witness_ms, msm_ms: sumStages("S5_"), qap_ms: sumStages("S3_"), fft_ms: sumStages("S4_"), order: done };
+    const rec = { protocol: 2, config: it.config, cls, prove_ms, witness_ms, msm_ms: sumStages("S5_"), qap_ms: sumStages("S3_"), fft_ms: sumStages("S4_"), order: done };
     rec.verified = await snarkjs.groth16.verify(c.vkey, r.publicSignals, r.proof);
     records.push(rec);
     if (++done % 25 === 0) log(`${done}/${plan.length}`);

@@ -1,0 +1,9 @@
+=== 22:36:51 node runner/sidechannel.mjs --level msm --circuit c1_16 --n 16384 --samples 100
+correctness: every algorithm equals SnarkJS on every class
+
+MSM n=16384, 100 samples per cell (median ms; t = Welch t against "random"; |t| > 4.5 = detectable difference)
+  snarkjs  random 918.3  fixed 918.1 (t=-0.4)  sparse 194.0 (t=-1704.8)  binary 53.0 (t=-2271.2)  small 147.1 (t=-2179.6)  equal 792.9 (t=-310.8)  zero 35.9 (t=-2348.3)
+  ark      random 731.7  fixed 731.9 (t=0.3)  sparse 144.9 (t=-1864.1)  binary 22.8 (t=-2847.9)  small 103.3 (t=-2339.6)  equal 680.2 (t=-93.8)  zero 8.7 (t=-2895.2)
+  ba       random 491.7  fixed 491.3 (t=-0.4)  sparse 130.1 (t=-1047.6)  binary 20.6 (t=-2339.5)  small 70.1 (t=-2253.2)  equal 673.0 (t=301.5)  zero 6.9 (t=-2777.8)
+  glv      random 508.0  fixed 507.9 (t=-0.1)  sparse 128.6 (t=-1507.2)  binary 34.6 (t=-2373.5)  small 99.2 (t=-1635.1)  equal 29986.2 (t=53.4)  zero 19.3 (t=-2378.5)
+Done 23:40:28. Next: python analysis/analyze_security.py

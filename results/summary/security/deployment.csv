@@ -1,0 +1,5 @@
+isolated,wide_flag,picked,fallback_reasons,fallback_proof_verifies,loads_threads,loads_wide,loads_threads-wide,loads_plain
+True,True,threads-wide,,True,True,True,True,True
+True,False,threads,browser rejects wide-arithmetic WASM: no wide multiply,True,True,False,False,True
+False,True,wide,no cross-origin isolation (SharedArrayBuffer unavailable): no thread pool,True,False,True,False,True
+False,False,plain,no cross-origin isolation (SharedArrayBuffer unavailable): no thread pool; browser rejects wide-arithmetic WASM: no wide multiply,True,False,False,False,True

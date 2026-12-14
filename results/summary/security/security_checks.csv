@@ -1,0 +1,261 @@
+config,circuit,threads,check,ok,note
+B1,c1_16,1,proof 1 verifies,True,
+B1,c1_16,1,proof 2 verifies,True,
+B1,c1_16,1,"two proofs of the same witness differ (fresh r, s each time)",True,
+B1,c1_16,1,"fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)",True,
+B1,c1_16,1,"fixed r,s: public signals identical",True,
+B1,c1_16,1,"fixed r,s: proof verifies",True,
+B1,c1_16,1,randomness restored after the test hook,True,
+B1,c1_16,1,invalid witness (first private witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+B1,c1_16,1,invalid witness (last witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+B1,c1_16,1,invalid witness (first private value): proof rejected,True,
+T5.1,c1_16,1,proof 1 verifies,True,
+T5.1,c1_16,1,proof 2 verifies,True,
+T5.1,c1_16,1,"two proofs of the same witness differ (fresh r, s each time)",True,
+T5.1,c1_16,1,"fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)",True,
+T5.1,c1_16,1,"fixed r,s: public signals identical",True,
+T5.1,c1_16,1,"fixed r,s: proof verifies",True,
+T5.1,c1_16,1,randomness restored after the test hook,True,
+T5.1,c1_16,1,invalid witness (first private witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+T5.1,c1_16,1,invalid witness (last witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+T5.1,c1_16,1,invalid witness (first private value): proof rejected,True,
+T5.2,c1_16,1,proof 1 verifies,True,
+T5.2,c1_16,1,proof 2 verifies,True,
+T5.2,c1_16,1,"two proofs of the same witness differ (fresh r, s each time)",True,
+T5.2,c1_16,1,"fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)",True,
+T5.2,c1_16,1,"fixed r,s: public signals identical",True,
+T5.2,c1_16,1,"fixed r,s: proof verifies",True,
+T5.2,c1_16,1,randomness restored after the test hook,True,
+T5.2,c1_16,1,invalid witness (first private witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+T5.2,c1_16,1,invalid witness (last witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+T5.2,c1_16,1,invalid witness (first private value): proof rejected,True,
+T5.3,c1_16,1,proof 1 verifies,True,
+T5.3,c1_16,1,proof 2 verifies,True,
+T5.3,c1_16,1,"two proofs of the same witness differ (fresh r, s each time)",True,
+T5.3,c1_16,1,"fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)",True,
+T5.3,c1_16,1,"fixed r,s: public signals identical",True,
+T5.3,c1_16,1,"fixed r,s: proof verifies",True,
+T5.3,c1_16,1,randomness restored after the test hook,True,
+T5.3,c1_16,1,invalid witness (first private witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+T5.3,c1_16,1,invalid witness (last witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+T5.3,c1_16,1,invalid witness (first private value): proof rejected,True,
+T5.4,c1_16,1,proof 1 verifies,True,
+T5.4,c1_16,1,proof 2 verifies,True,
+T5.4,c1_16,1,"two proofs of the same witness differ (fresh r, s each time)",True,
+T5.4,c1_16,1,"fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)",True,
+T5.4,c1_16,1,"fixed r,s: public signals identical",True,
+T5.4,c1_16,1,"fixed r,s: proof verifies",True,
+T5.4,c1_16,1,randomness restored after the test hook,True,
+T5.4,c1_16,1,invalid witness (first private witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+T5.4,c1_16,1,invalid witness (last witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+T5.4,c1_16,1,invalid witness (first private value): proof rejected,True,
+T4.1,c1_16,1,proof 1 verifies,True,
+T4.1,c1_16,1,proof 2 verifies,True,
+T4.1,c1_16,1,"two proofs of the same witness differ (fresh r, s each time)",True,
+T4.1,c1_16,1,"fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)",True,
+T4.1,c1_16,1,"fixed r,s: public signals identical",True,
+T4.1,c1_16,1,"fixed r,s: proof verifies",True,
+T4.1,c1_16,1,randomness restored after the test hook,True,
+T4.1,c1_16,1,invalid witness (first private witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+T4.1,c1_16,1,invalid witness (last witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+T4.1,c1_16,1,invalid witness (first private value): proof rejected,True,
+T3.1,c1_16,1,proof 1 verifies,True,
+T3.1,c1_16,1,proof 2 verifies,True,
+T3.1,c1_16,1,"two proofs of the same witness differ (fresh r, s each time)",True,
+T3.1,c1_16,1,"fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)",True,
+T3.1,c1_16,1,"fixed r,s: public signals identical",True,
+T3.1,c1_16,1,"fixed r,s: proof verifies",True,
+T3.1,c1_16,1,randomness restored after the test hook,True,
+T3.1,c1_16,1,invalid witness (first private witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+T3.1,c1_16,1,invalid witness (last witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+T3.1,c1_16,1,invalid witness (first private value): proof rejected,True,
+ALL,c1_16,1,proof 1 verifies,True,
+ALL,c1_16,1,proof 2 verifies,True,
+ALL,c1_16,1,"two proofs of the same witness differ (fresh r, s each time)",True,
+ALL,c1_16,1,"fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)",True,
+ALL,c1_16,1,"fixed r,s: public signals identical",True,
+ALL,c1_16,1,"fixed r,s: proof verifies",True,
+ALL,c1_16,1,randomness restored after the test hook,True,
+ALL,c1_16,1,invalid witness (first private witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+ALL,c1_16,1,invalid witness (last witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+ALL,c1_16,1,invalid witness (first private value): proof rejected,True,
+ALL-W,c1_16,1,proof 1 verifies,True,
+ALL-W,c1_16,1,proof 2 verifies,True,
+ALL-W,c1_16,1,"two proofs of the same witness differ (fresh r, s each time)",True,
+ALL-W,c1_16,1,"fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)",True,
+ALL-W,c1_16,1,"fixed r,s: public signals identical",True,
+ALL-W,c1_16,1,"fixed r,s: proof verifies",True,
+ALL-W,c1_16,1,randomness restored after the test hook,True,
+ALL-W,c1_16,1,invalid witness (first private witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+ALL-W,c1_16,1,invalid witness (last witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+ALL-W,c1_16,1,invalid witness (first private value): proof rejected,True,
+ALL-Z,c1_16,1,proof 1 verifies,True,
+ALL-Z,c1_16,1,proof 2 verifies,True,
+ALL-Z,c1_16,1,"two proofs of the same witness differ (fresh r, s each time)",True,
+ALL-Z,c1_16,1,"fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)",True,
+ALL-Z,c1_16,1,"fixed r,s: public signals identical",True,
+ALL-Z,c1_16,1,"fixed r,s: proof verifies",True,
+ALL-Z,c1_16,1,randomness restored after the test hook,True,
+ALL-Z,c1_16,1,invalid witness (first private witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+ALL-Z,c1_16,1,invalid witness (last witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+ALL-Z,c1_16,1,invalid witness (first private value): proof rejected,True,
+B1,c1_16,all,proof 1 verifies,True,
+B1,c1_16,all,proof 2 verifies,True,
+B1,c1_16,all,"two proofs of the same witness differ (fresh r, s each time)",True,
+B1,c1_16,all,"fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)",True,
+B1,c1_16,all,"fixed r,s: public signals identical",True,
+B1,c1_16,all,"fixed r,s: proof verifies",True,
+B1,c1_16,all,randomness restored after the test hook,True,
+B1,c1_16,all,invalid witness (first private witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+B1,c1_16,all,invalid witness (last witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+B1,c1_16,all,invalid witness (first private value): proof rejected,True,
+T5.1,c1_16,all,proof 1 verifies,True,
+T5.1,c1_16,all,proof 2 verifies,True,
+T5.1,c1_16,all,"two proofs of the same witness differ (fresh r, s each time)",True,
+T5.1,c1_16,all,"fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)",True,
+T5.1,c1_16,all,"fixed r,s: public signals identical",True,
+T5.1,c1_16,all,"fixed r,s: proof verifies",True,
+T5.1,c1_16,all,randomness restored after the test hook,True,
+T5.1,c1_16,all,invalid witness (first private witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+T5.1,c1_16,all,invalid witness (last witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+T5.1,c1_16,all,invalid witness (first private value): proof rejected,True,
+T5.2,c1_16,all,proof 1 verifies,True,
+T5.2,c1_16,all,proof 2 verifies,True,
+T5.2,c1_16,all,"two proofs of the same witness differ (fresh r, s each time)",True,
+T5.2,c1_16,all,"fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)",True,
+T5.2,c1_16,all,"fixed r,s: public signals identical",True,
+T5.2,c1_16,all,"fixed r,s: proof verifies",True,
+T5.2,c1_16,all,randomness restored after the test hook,True,
+T5.2,c1_16,all,invalid witness (first private witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+T5.2,c1_16,all,invalid witness (last witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+T5.2,c1_16,all,invalid witness (first private value): proof rejected,True,
+T5.3,c1_16,all,proof 1 verifies,True,
+T5.3,c1_16,all,proof 2 verifies,True,
+T5.3,c1_16,all,"two proofs of the same witness differ (fresh r, s each time)",True,
+T5.3,c1_16,all,"fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)",True,
+T5.3,c1_16,all,"fixed r,s: public signals identical",True,
+T5.3,c1_16,all,"fixed r,s: proof verifies",True,
+T5.3,c1_16,all,randomness restored after the test hook,True,
+T5.3,c1_16,all,invalid witness (first private witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+T5.3,c1_16,all,invalid witness (last witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+T5.3,c1_16,all,invalid witness (first private value): proof rejected,True,
+T5.4,c1_16,all,proof 1 verifies,True,
+T5.4,c1_16,all,proof 2 verifies,True,
+T5.4,c1_16,all,"two proofs of the same witness differ (fresh r, s each time)",True,
+T5.4,c1_16,all,"fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)",True,
+T5.4,c1_16,all,"fixed r,s: public signals identical",True,
+T5.4,c1_16,all,"fixed r,s: proof verifies",True,
+T5.4,c1_16,all,randomness restored after the test hook,True,
+T5.4,c1_16,all,invalid witness (first private witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+T5.4,c1_16,all,invalid witness (last witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+T5.4,c1_16,all,invalid witness (first private value): proof rejected,True,
+T4.1,c1_16,all,proof 1 verifies,True,
+T4.1,c1_16,all,proof 2 verifies,True,
+T4.1,c1_16,all,"two proofs of the same witness differ (fresh r, s each time)",True,
+T4.1,c1_16,all,"fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)",True,
+T4.1,c1_16,all,"fixed r,s: public signals identical",True,
+T4.1,c1_16,all,"fixed r,s: proof verifies",True,
+T4.1,c1_16,all,randomness restored after the test hook,True,
+T4.1,c1_16,all,invalid witness (first private witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+T4.1,c1_16,all,invalid witness (last witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+T4.1,c1_16,all,invalid witness (first private value): proof rejected,True,
+T4.2,c1_16,all,proof 1 verifies,True,
+T4.2,c1_16,all,proof 2 verifies,True,
+T4.2,c1_16,all,"two proofs of the same witness differ (fresh r, s each time)",True,
+T4.2,c1_16,all,"fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)",True,
+T4.2,c1_16,all,"fixed r,s: public signals identical",True,
+T4.2,c1_16,all,"fixed r,s: proof verifies",True,
+T4.2,c1_16,all,randomness restored after the test hook,True,
+T4.2,c1_16,all,invalid witness (first private witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+T4.2,c1_16,all,invalid witness (last witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+T4.2,c1_16,all,invalid witness (first private value): proof rejected,True,
+T3.1,c1_16,all,proof 1 verifies,True,
+T3.1,c1_16,all,proof 2 verifies,True,
+T3.1,c1_16,all,"two proofs of the same witness differ (fresh r, s each time)",True,
+T3.1,c1_16,all,"fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)",True,
+T3.1,c1_16,all,"fixed r,s: public signals identical",True,
+T3.1,c1_16,all,"fixed r,s: proof verifies",True,
+T3.1,c1_16,all,randomness restored after the test hook,True,
+T3.1,c1_16,all,invalid witness (first private witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+T3.1,c1_16,all,invalid witness (last witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+T3.1,c1_16,all,invalid witness (first private value): proof rejected,True,
+T3.2,c1_16,all,proof 1 verifies,True,
+T3.2,c1_16,all,proof 2 verifies,True,
+T3.2,c1_16,all,"two proofs of the same witness differ (fresh r, s each time)",True,
+T3.2,c1_16,all,"fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)",True,
+T3.2,c1_16,all,"fixed r,s: public signals identical",True,
+T3.2,c1_16,all,"fixed r,s: proof verifies",True,
+T3.2,c1_16,all,randomness restored after the test hook,True,
+T3.2,c1_16,all,invalid witness (first private witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+T3.2,c1_16,all,invalid witness (last witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+T3.2,c1_16,all,invalid witness (first private value): proof rejected,True,
+ALL,c1_16,all,proof 1 verifies,True,
+ALL,c1_16,all,proof 2 verifies,True,
+ALL,c1_16,all,"two proofs of the same witness differ (fresh r, s each time)",True,
+ALL,c1_16,all,"fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)",True,
+ALL,c1_16,all,"fixed r,s: public signals identical",True,
+ALL,c1_16,all,"fixed r,s: proof verifies",True,
+ALL,c1_16,all,randomness restored after the test hook,True,
+ALL,c1_16,all,invalid witness (first private witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+ALL,c1_16,all,invalid witness (last witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+ALL,c1_16,all,invalid witness (first private value): proof rejected,True,
+ALL-W,c1_16,all,proof 1 verifies,True,
+ALL-W,c1_16,all,proof 2 verifies,True,
+ALL-W,c1_16,all,"two proofs of the same witness differ (fresh r, s each time)",True,
+ALL-W,c1_16,all,"fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)",True,
+ALL-W,c1_16,all,"fixed r,s: public signals identical",True,
+ALL-W,c1_16,all,"fixed r,s: proof verifies",True,
+ALL-W,c1_16,all,randomness restored after the test hook,True,
+ALL-W,c1_16,all,invalid witness (first private witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+ALL-W,c1_16,all,invalid witness (last witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+ALL-W,c1_16,all,invalid witness (first private value): proof rejected,True,
+ALL-Z,c1_16,all,proof 1 verifies,True,
+ALL-Z,c1_16,all,proof 2 verifies,True,
+ALL-Z,c1_16,all,"two proofs of the same witness differ (fresh r, s each time)",True,
+ALL-Z,c1_16,all,"fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)",True,
+ALL-Z,c1_16,all,"fixed r,s: public signals identical",True,
+ALL-Z,c1_16,all,"fixed r,s: proof verifies",True,
+ALL-Z,c1_16,all,randomness restored after the test hook,True,
+ALL-Z,c1_16,all,invalid witness (first private witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+ALL-Z,c1_16,all,invalid witness (last witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+ALL-Z,c1_16,all,invalid witness (first private value): proof rejected,True,
+B1,c2_16,1,proof 1 verifies,True,
+B1,c2_16,1,proof 2 verifies,True,
+B1,c2_16,1,"two proofs of the same witness differ (fresh r, s each time)",True,
+B1,c2_16,1,"fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)",True,
+B1,c2_16,1,"fixed r,s: public signals identical",True,
+B1,c2_16,1,"fixed r,s: proof verifies",True,
+B1,c2_16,1,randomness restored after the test hook,True,
+B1,c2_16,1,invalid witness (first private witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+B1,c2_16,1,invalid witness (last witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+B1,c2_16,1,invalid witness (first private value): proof rejected,True,
+ALL,c2_16,1,proof 1 verifies,True,
+ALL,c2_16,1,proof 2 verifies,True,
+ALL,c2_16,1,"two proofs of the same witness differ (fresh r, s each time)",True,
+ALL,c2_16,1,"fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)",True,
+ALL,c2_16,1,"fixed r,s: public signals identical",True,
+ALL,c2_16,1,"fixed r,s: proof verifies",True,
+ALL,c2_16,1,randomness restored after the test hook,True,
+ALL,c2_16,1,invalid witness (first private witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+ALL,c2_16,1,invalid witness (last witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+ALL,c2_16,1,invalid witness (first private value): proof rejected,True,
+ALL-W,c2_16,1,proof 1 verifies,True,
+ALL-W,c2_16,1,proof 2 verifies,True,
+ALL-W,c2_16,1,"two proofs of the same witness differ (fresh r, s each time)",True,
+ALL-W,c2_16,1,"fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)",True,
+ALL-W,c2_16,1,"fixed r,s: public signals identical",True,
+ALL-W,c2_16,1,"fixed r,s: proof verifies",True,
+ALL-W,c2_16,1,randomness restored after the test hook,True,
+ALL-W,c2_16,1,invalid witness (first private witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+ALL-W,c2_16,1,invalid witness (last witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+ALL-W,c2_16,1,invalid witness (first private value): proof rejected,True,
+ALL-Z,c2_16,1,proof 1 verifies,True,
+ALL-Z,c2_16,1,proof 2 verifies,True,
+ALL-Z,c2_16,1,"two proofs of the same witness differ (fresh r, s each time)",True,
+ALL-Z,c2_16,1,"fixed r,s: proof identical to stock SnarkJS (pi_a, pi_b, pi_c)",True,
+ALL-Z,c2_16,1,"fixed r,s: public signals identical",True,
+ALL-Z,c2_16,1,"fixed r,s: proof verifies",True,
+ALL-Z,c2_16,1,randomness restored after the test hook,True,
+ALL-Z,c2_16,1,invalid witness (first private witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+ALL-Z,c2_16,1,invalid witness (last witness value): same verdict as stock SnarkJS,True,stock=false optimised=false
+ALL-Z,c2_16,1,invalid witness (first private value): proof rejected,True,

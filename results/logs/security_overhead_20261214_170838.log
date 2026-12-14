@@ -1,0 +1,17 @@
+=== 17:08:38 node runner/chrome_bench.mjs --config ALL-Z --circuit c1_16 --threads 1 --runs 30 --warmup 5 --out security_overhead.jsonl
+chrome ALL-Z c1_16 threads=1: 30 warm runs | median total 8480.2 ms | median prove 8376.3 ms | all proofs verified: true
+=== 17:14:37 node runner/chrome_bench.mjs --config ALL --circuit c1_18 --threads 1 --runs 10 --warmup 5 --out security_overhead.jsonl
+chrome ALL c1_18 threads=1: 10 warm runs | median total 29440.3 ms | median prove 29127.0 ms | all proofs verified: true
+=== 17:23:18 node runner/chrome_bench.mjs --config ALL --circuit c1_18 --threads all --runs 10 --warmup 5 --out security_overhead.jsonl
+chrome ALL c1_18 threads=all: 10 warm runs | median total 15806.9 ms | median prove 15447.7 ms | all proofs verified: true
+=== 17:29:06 node runner/chrome_bench.mjs --config ALL-Z --circuit c1_16 --threads all --runs 30 --warmup 5 --out security_overhead.jsonl
+chrome ALL-Z c1_16 threads=all: 30 warm runs | median total 4574.0 ms | median prove 4462.8 ms | all proofs verified: true
+=== 17:33:24 node runner/chrome_bench.mjs --config ALL --circuit c1_16 --threads 1 --runs 30 --warmup 5 --out security_overhead.jsonl
+chrome ALL c1_16 threads=1: 30 warm runs | median total 8479.3 ms | median prove 8372.8 ms | all proofs verified: true
+=== 17:39:24 node runner/chrome_bench.mjs --config ALL-Z --circuit c1_18 --threads all --runs 10 --warmup 5 --out security_overhead.jsonl
+chrome ALL-Z c1_18 threads=all: 10 warm runs | median total 15886.6 ms | median prove 15574.9 ms | all proofs verified: true
+=== 17:45:14 node runner/chrome_bench.mjs --config ALL-Z --circuit c1_18 --threads 1 --runs 10 --warmup 5 --out security_overhead.jsonl
+chrome ALL-Z c1_18 threads=1: 10 warm runs | median total 29483.2 ms | median prove 29180.2 ms | all proofs verified: true
+=== 17:53:58 node runner/chrome_bench.mjs --config ALL --circuit c1_16 --threads all --runs 30 --warmup 5 --out security_overhead.jsonl
+chrome ALL c1_16 threads=all: 30 warm runs | median total 4580.9 ms | median prove 4445.1 ms | all proofs verified: true
+Done 17:58:17. Next: python analysis/analyze_security.py

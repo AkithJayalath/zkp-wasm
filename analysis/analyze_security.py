@@ -9,6 +9,8 @@ Reads   results/raw/security_checks.jsonl   correctness / zero-knowledge checks 
         results/raw/sc_prove.jsonl          whole-proof timing, input classes     (runner/sidechannel.mjs --level prove)
         results/raw/security_overhead.jsonl ALL vs ALL-Z (zero-on-free) timing    (scripts/run_security.sh overhead)
         results/raw/security_deploy.jsonl   deployment settings                   (runner/deploy_check.mjs)
+        results/raw/security_fix.jsonl      ALL vs ALL-S (capped-retry fix) timing (scripts/run_security.sh fix-cost)
+        results/security_equal_dose_k*.csv  native: repeated-scalar share vs time  (scripts/run_security.sh fix-dose)
 Writes  results/summary/security/*.csv and results/figures/security/F13..F16
 
 Timing leakage test (TVLA style, as used for side-channel evaluation of crypto code):
@@ -44,9 +46,13 @@ RNG = np.random.default_rng(42)
 N_BOOT = 10_000
 TVLA = 4.5
 INK, INK2, GRID = "#0b0b0b", "#52514e", "#e4e3df"
-ALGO_COLOR = {"snarkjs": "#9b9a96", "ark": "#e87ba4", "ba": "#8e2a8c", "glv": "#5b1a6e"}
-ALGO_NAME = {"snarkjs": "SnarkJS (B1)", "ark": "arkworks (T5.1)", "ba": "batch-affine (T5.3)", "glv": "BA + GLV (T5.4)"}
-CFG_COLOR = {"B1": "#9b9a96", "T5.1": "#e87ba4", "T5.3": "#8e2a8c", "T5.4": "#5b1a6e", "ALL": "#2a78d6", "ALL-W": "#123f7a", "ALL-Z": "#1baf7a"}
+ALGO_COLOR = {"snarkjs": "#9b9a96", "ark": "#e87ba4", "ba": "#8e2a8c", "glv": "#5b1a6e", "ba-safe": "#1baf7a", "glv-safe": "#0d6b49"}
+ALGO_NAME = {"snarkjs": "SnarkJS (B1)", "ark": "arkworks (T5.1)", "ba": "batch-affine (T5.3)", "glv": "BA + GLV (T5.4)",
+             "ba-safe": "batch-affine, fixed (T5.3S)", "glv-safe": "BA + GLV, fixed (T5.4S)"}
+ALGO_ORDER = ["snarkjs", "ark", "ba", "ba-safe", "glv", "glv-safe"]
+CFG_COLOR = {"B1": "#9b9a96", "T5.1": "#e87ba4", "T5.3": "#8e2a8c", "T5.3S": "#1baf7a", "T5.4": "#5b1a6e", "ALL": "#2a78d6",
+             "ALL-S": "#0d6b49", "ALL-W": "#123f7a", "ALL-Z": "#1baf7a"}
+CFG_ORDER = ["B1", "T5.1", "T5.3", "T5.3S", "T5.4", "ALL", "ALL-S", "ALL-W", "ALL-Z"]
 plt.rcParams.update({
     "font.size": 10, "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2,
     "ytick.color": INK2, "axes.spines.top": False, "axes.spines.right": False,
@@ -181,7 +187,8 @@ def sc_msm():
     if df.empty:
         print("  (no sc_msm.jsonl yet)")
         return
-    df = latest(df, ["circuit", "n"])
+    # latest run of each algorithm (the fix run adds ba-safe / glv-safe beside the earlier ones)
+    df = latest(df, ["circuit", "n", "algo"])
     rows = []
     for (circ, n), g in df.groupby(["circuit", "n"]):
         for algo, ga in g.groupby("algo"):
@@ -224,7 +231,7 @@ def sc_msm():
 
     for (circ, n), g in t.groupby(["circuit", "n_points"]):
         classes = [c for c in ["random", "fixed", "equal", "sparse", "small", "binary", "zero"] if c in set(g["class"])]
-        algos = [a for a in ["snarkjs", "ark", "ba", "glv"] if a in set(g["algo"])]
+        algos = [a for a in ALGO_ORDER if a in set(g["algo"])]
         raw = df[(df["circuit"] == circ) & (df["n"] == n)]
         fig, ax = plt.subplots(figsize=(1.25 * len(classes) + 2, 3.6))
         w = 0.8 / len(algos)
@@ -250,7 +257,8 @@ def sc_prove():
         print("  (no sc_prove.jsonl yet)")
         return
     df = df[df["verified"] == True]  # noqa: E712
-    df = latest(df, ["circuit", "threads"])
+    # latest run of each configuration (the fix run re-measures T5.3 and ALL beside T5.3S, ALL-S)
+    df = latest(df, ["circuit", "threads", "config"])
     rows = []
     for (circ, thr, cfg), g in df.groupby(["circuit", "threads", "config"]):
         for metric in ["prove_ms", "msm_ms", "fft_ms", "qap_ms"]:
@@ -267,7 +275,7 @@ def sc_prove():
     save(t, "sc_prove.csv")
 
     for (circ, thr), g in df.groupby(["circuit", "threads"]):
-        cfgs = [c for c in ["B1", "T5.1", "T5.3", "T5.4", "ALL", "ALL-W", "ALL-Z"] if c in set(g["config"])]
+        cfgs = [c for c in CFG_ORDER if c in set(g["config"])]
         classes = [c for c in ["fixed", "random", "zeros"] if c in set(g["cls"])]
         fig, ax = plt.subplots(figsize=(1.3 * len(cfgs) + 2, 3.4))
         w = 0.8 / len(classes)
@@ -287,26 +295,28 @@ def sc_prove():
 
 
 # ========================================================= 5. wipe overhead ===
-def overhead():
-    df = read_jsonl("security_overhead.jsonl")
+def overhead(raw="security_overhead.jsonl", other="ALL-Z", table="wipe_overhead.csv", fig_name="F16_wipe_overhead",
+             title="Cost of wiping freed kernel memory (95% CI)"):
+    df = read_jsonl(raw)
     if df.empty:
-        print("  (no security_overhead.jsonl yet)")
+        print(f"  (no {raw} yet)")
         return
     df = df[(df["phase"] == "warm") & (df["verified"] == True)]  # noqa: E712
     df = latest(df, ["config", "circuit", "threads"])
     rows = []
     for (circ, thr), g in df.groupby(["circuit", "threads"]):
         a = g[g["config"] == "ALL"]["total_ms"].values
-        z = g[g["config"] == "ALL-Z"]["total_ms"].values
+        z = g[g["config"] == other]["total_ms"].values
         if len(a) < 3 or len(z) < 3:
             continue
         lo, hi = boot_ratio_ci(z, a)
         t, p = welch(z, a)
-        rows.append({"circuit": circ, "threads": thr, "ALL_median_ms": np.median(a), "ALLZ_median_ms": np.median(z),
+        tag = other.replace("-", "")
+        rows.append({"circuit": circ, "threads": thr, "ALL_median_ms": np.median(a), f"{tag}_median_ms": np.median(z),
                      "overhead_pct": 100 * (np.median(z) / np.median(a) - 1), "ratio_ci95_lo": lo, "ratio_ci95_hi": hi,
-                     "welch_t": t, "p": p, "runs_ALL": len(a), "runs_ALLZ": len(z)})
+                     "welch_t": t, "p": p, "runs_ALL": len(a), f"runs_{tag}": len(z)})
     t = pd.DataFrame(rows)
-    save(t, "wipe_overhead.csv")
+    save(t, table)
     if not t.empty:
         fig, ax = plt.subplots(figsize=(5.5, 3))
         labels = [f"{r.circuit}\nthreads={r.threads}" for r in t.itertuples()]
@@ -316,9 +326,38 @@ def overhead():
                     fmt="none", ecolor=INK, capsize=3, lw=1)
         ax.axhline(0, color=INK2, lw=0.8)
         ax.set_xticks(range(len(t)), labels)
-        ax.set_ylabel("ALL-Z vs ALL (%)")
-        ax.set_title("Cost of wiping freed kernel memory (95% CI)", fontsize=10, loc="left")
-        savefig(fig, "F16_wipe_overhead")
+        ax.set_ylabel(f"{other} vs ALL (%)")
+        ax.set_title(title, fontsize=10, loc="left")
+        savefig(fig, fig_name)
+
+
+# ===================================================== 7. repeated scalars ===
+def dose():
+    files = sorted((ROOT / "results").glob("security_equal_dose_k*.csv"))
+    if not files:
+        print("  (no results/security_equal_dose_k*.csv yet)")
+        return
+    for f in files:
+        d = pd.read_csv(f)
+        k = int(math.log2(d["n"].iloc[0]))
+        piv = d.pivot_table(index="share_pct", columns="algo", values="ms")
+        for a in [c for c in piv.columns if c != "ark"]:
+            piv[f"{a}_vs_ark"] = piv[a] / piv["ark"]
+        piv = piv.reset_index()
+        save(piv.round(3), f"equal_dose_k{k}.csv")
+        fig, ax = plt.subplots(figsize=(6.4, 3.6))
+        for a in [x for x in ["ba", "glv", "ba-safe", "glv-safe"] if x in d["algo"].unique()]:
+            sub = piv[["share_pct", f"{a}_vs_ark"]].dropna()
+            ax.plot(sub["share_pct"].replace(0, 0.01), sub[f"{a}_vs_ark"], marker="o", color=ALGO_COLOR[a], label=ALGO_NAME[a],
+                    ls="-" if "safe" in a else "--")
+        ax.axhline(1, color=INK2, lw=0.8, ls=":")
+        ax.set_xscale("log")
+        ax.set_yscale("log")
+        ax.set_xlabel("share of scalars repeating one large value (%; 0% shown at 0.01)")
+        ax.set_ylabel("time / arkworks time")
+        ax.set_title(f"Repeated scalars: batch-affine before and after the fix (2^{k} points, native)", fontsize=10, loc="left")
+        ax.legend(fontsize=8)
+        savefig(fig, f"F17_equal_dose_k{k}")
 
 
 # ============================================================== 6. deploy ===
@@ -345,4 +384,7 @@ if __name__ == "__main__":
     sc_msm()
     sc_prove()
     overhead()
+    overhead(raw="security_fix.jsonl", other="ALL-S", table="fix_cost.csv", fig_name="F18_fix_cost",
+             title="Cost of the capped-retry fix: ALL-S vs ALL (95% CI)")
+    dose()
     deploy()

@@ -62,6 +62,23 @@ algorithms depend on the secret more than stock SnarkJS does**:
 - **Whole proof** (`--level prove`): real circuits with fixed vs random (and, for SHA-256, all-zero)
   inputs, comparing B1, T5.1, T5.3, T5.4 and ALL. All are interleaved, and every proof is verified.
 
+### Finding and fix: repeated scalars make batch-affine quadratic
+
+The timing evaluation found one behaviour that stock SnarkJS and arkworks do not have. A
+batch may hold only one addition per bucket (the batch shares one inversion), so a point
+whose bucket is already waiting is retried in the next pass. When many scalars repeat one
+large value, every point targets the same bucket in a window, each pass places one
+point, and each pass re-scans the waiting list: the window becomes O(n^2). Natively at
+2^16 points, the slowdown against arkworks is 2.1x at 5% repeats, 20x at 20%, 121x at 50%
+and 220x at 100% (`results/summary/security/equal_dose_k16.csv`). The small-window fallback
+(`used < 4*BATCH`) hid it for T5.3 at 2^14 points; GLV doubles the points and hit it there.
+
+**Fix (T5.3S, T5.4S, ALL-S, ALL-SW, ALL-SZ):** cap the retry passes at `MAX_RETRY = 2`.
+Points still waiting go into a per-bucket projective total (ordinary mixed additions, no
+one-per-batch rule), which `reduce_with` adds in. The window is O(n) again for any input,
+and normal inputs never reach the cap, so they take exactly the T5.3 path. The unfixed
+algorithms keep their measured code, so the RQ3/RQ4 results are unchanged.
+
 ## 4. Memory residue
 
 WASM memory is not cleared when a buffer is freed. After a proof, a scan of every WASM memory

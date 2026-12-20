@@ -74,7 +74,14 @@ Checks what the optimisations change for security; the reasoning and code review
 | Timing side channel, whole proof (benchmark mode) | `bash scripts/run_security.sh prove` |
 | Cost of memory wiping, ALL vs ALL-Z (benchmark mode) | `bash scripts/run_security.sh overhead` |
 | Dependency audit | `(cd kernels && cargo audit)` and `npm audit --omit=dev` |
+| Fix: repeated-scalar table, native (old vs capped-retry MSM) | `bash scripts/run_security.sh fix-dose` |
+| Fix: checks for T5.3S, T5.4S, ALL-S, ALL-SW, ALL-SZ | `bash scripts/run_security.sh fix-checks` |
+| Fix: MSM timing classes for ba-safe, glv-safe (benchmark mode) | `bash scripts/run_security.sh fix-msm` |
+| Fix: whole-proof timing T5.3/T5.3S/ALL/ALL-S (benchmark mode) | `bash scripts/run_security.sh fix-prove` |
+| Fix: speed, ALL vs ALL-S (benchmark mode) | `bash scripts/run_security.sh fix-cost` |
 | Tables + figures | `python analysis/analyze_security.py` |
 
 Results: `results/raw/security_*.jsonl`, `sc_*.jsonl` → `results/summary/security/`, `results/figures/security/`.
-ALL-Z = ALL built with the `wipe` feature; security runs never write to `chrome_opt.jsonl`.
+ALL-Z = ALL built with the `wipe` feature. ALL-S = ALL with the capped-retry batch-affine MSM
+(`msm:ba-safe`, fix for the repeated-scalar worst case); ALL-SZ = both fixes. Security runs
+never write to `chrome_opt.jsonl`.

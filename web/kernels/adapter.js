@@ -10,19 +10,20 @@
 //   msm      arkworks Pippenger with signed digits      (T5.1, T5.2)
 //   msm:ba   batch-affine bucket accumulation           (T5.3)
 //   msm:glv  batch-affine + GLV endomorphism            (T5.4)
+//   msm:ba-safe, msm:glv-safe  the same with capped collision retries (security fix, T5.3S/T5.4S)
 //
 // SnarkJS sometimes hands over a BigBuffer (paged buffer) instead of a Uint8Array.
 // toU8() copies it into one contiguous array; that copy, and the copy of every input
 // into WASM memory done by the wasm-bindgen glue, happen inside the stage's timer.
 
-const MSM_ALGO = { ark: 0, ba: 1, glv: 2 };
+const MSM_ALGO = { ark: 0, ba: 1, glv: 2, "ba-safe": 3, "glv-safe": 4 };
 
 export function optFlags(kernel, opt) {
   if (!kernel) return undefined;
   const on = (opt || "").split(",").map((t) => t.trim()).filter(Boolean);
   const m = on.find((t) => t === "msm" || t.startsWith("msm:"));
   const msmAlgo = m && m.includes(":") ? m.split(":")[1] : "ark";
-  if (!(msmAlgo in MSM_ALGO)) throw new Error(`unknown MSM algorithm "${msmAlgo}" (use msm, msm:ba or msm:glv)`);
+  if (!(msmAlgo in MSM_ALGO)) throw new Error(`unknown MSM algorithm "${msmAlgo}" (use msm, msm:ba, msm:glv, msm:ba-safe or msm:glv-safe)`);
   return { kernel, qap: on.includes("qap"), ntt: on.includes("ntt"), msm: !!m, msmAlgo };
 }
 

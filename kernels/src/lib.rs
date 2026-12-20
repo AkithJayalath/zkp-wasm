@@ -141,6 +141,9 @@ pub enum MsmAlgo {
     Ark = 0,
     BatchAffine = 1,
     BatchAffineGlv = 2,
+    /// Security fix: batch-affine / GLV with capped collision retries (msm_ba.rs, MAX_RETRY).
+    BatchAffineSafe = 3,
+    BatchAffineGlvSafe = 4,
 }
 
 impl MsmAlgo {
@@ -148,6 +151,8 @@ impl MsmAlgo {
         match v {
             1 => MsmAlgo::BatchAffine,
             2 => MsmAlgo::BatchAffineGlv,
+            3 => MsmAlgo::BatchAffineSafe,
+            4 => MsmAlgo::BatchAffineGlvSafe,
             _ => MsmAlgo::Ark,
         }
     }
@@ -155,6 +160,8 @@ impl MsmAlgo {
         match s {
             "ba" => MsmAlgo::BatchAffine,
             "glv" | "ba-glv" => MsmAlgo::BatchAffineGlv,
+            "ba-safe" => MsmAlgo::BatchAffineSafe,
+            "glv-safe" => MsmAlgo::BatchAffineGlvSafe,
             _ => MsmAlgo::Ark,
         }
     }
@@ -174,6 +181,8 @@ pub fn msm_g1_with(bases: &[u8], scalars: &[u8], algo: MsmAlgo) -> Vec<u8> {
         MsmAlgo::Ark => G1Projective::msm_bigint(&b, &s),
         MsmAlgo::BatchAffine => msm_ba::msm_ba(&b, &s),
         MsmAlgo::BatchAffineGlv => msm_ba::msm_ba_glv(&b, &s),
+        MsmAlgo::BatchAffineSafe => msm_ba::msm_ba_safe(&b, &s),
+        MsmAlgo::BatchAffineGlvSafe => msm_ba::msm_ba_glv_safe(&b, &s),
     };
     let mut out = vec![0u8; 96];
     put_fq_raw(&mut out[0..32], &r.x);
@@ -195,6 +204,8 @@ pub fn msm_g2_with(bases: &[u8], scalars: &[u8], algo: MsmAlgo) -> Vec<u8> {
         MsmAlgo::Ark => G2Projective::msm_bigint(&b, &s),
         MsmAlgo::BatchAffine => msm_ba::msm_ba(&b, &s),
         MsmAlgo::BatchAffineGlv => msm_ba::msm_ba_glv(&b, &s),
+        MsmAlgo::BatchAffineSafe => msm_ba::msm_ba_safe(&b, &s),
+        MsmAlgo::BatchAffineGlvSafe => msm_ba::msm_ba_glv_safe(&b, &s),
     };
     let mut out = vec![0u8; 192];
     for (i, c) in [r.x.c0, r.x.c1, r.y.c0, r.y.c1, r.z.c0, r.z.c1].iter().enumerate() {
@@ -449,6 +460,8 @@ mod tests {
         let want = ark_ec::short_weierstrass::Projective::<P>::msm_bigint(&bases, &ks);
         assert_eq!(msm_ba::msm_ba(&bases, &ks), want, "batch-affine, n={n}");
         assert_eq!(msm_ba::msm_ba_glv(&bases, &ks), want, "batch-affine+GLV, n={n}");
+        assert_eq!(msm_ba::msm_ba_safe(&bases, &ks), want, "batch-affine safe, n={n}");
+        assert_eq!(msm_ba::msm_ba_glv_safe(&bases, &ks), want, "batch-affine+GLV safe, n={n}");
     }
 
     #[test]
@@ -488,6 +501,27 @@ mod tests {
             let want = G1Projective::msm_bigint(&bases, &ks);
             assert_eq!(msm_ba::msm_ba(&bases, &ks), want, "batch-affine, class {name}");
             assert_eq!(msm_ba::msm_ba_glv(&bases, &ks), want, "batch-affine+GLV, class {name}");
+            assert_eq!(msm_ba::msm_ba_safe(&bases, &ks), want, "batch-affine safe, class {name}");
+            assert_eq!(msm_ba::msm_ba_glv_safe(&bases, &ks), want, "batch-affine+GLV safe, class {name}");
+        }
+    }
+
+    /// Security fix: 2^15 points give 12-bit windows, so equal scalars reach the
+    /// batch-affine path (not the small-window fallback) and the capped-retry spill runs.
+    #[test]
+    fn safe_variant_handles_repeated_scalars() {
+        let mut rng = test_rng();
+        let n = 1usize << 15;
+        let g = G1Projective::rand(&mut rng);
+        let mut acc = g;
+        let proj: Vec<G1Projective> = (0..n).map(|_| { acc += g; acc }).collect();
+        let bases = G1Projective::normalize_batch(&proj);
+        let v = Fr::rand(&mut rng).into_bigint();
+        for share in [100usize, 20, 5] {
+            let ks: Vec<BigInt<4>> = (0..n).map(|i| if i % 100 < share { v } else { Fr::rand(&mut rng).into_bigint() }).collect();
+            let want = G1Projective::msm_bigint(&bases, &ks);
+            assert_eq!(msm_ba::msm_ba_safe(&bases, &ks), want, "batch-affine safe, {share}% equal");
+            assert_eq!(msm_ba::msm_ba_glv_safe(&bases, &ks), want, "batch-affine+GLV safe, {share}% equal");
         }
     }
 
@@ -500,5 +534,7 @@ mod tests {
         let want = G1Projective::msm_bigint(&bases, &ks);
         assert_eq!(msm_ba::msm_ba(&bases, &ks), want);
         assert_eq!(msm_ba::msm_ba_glv(&bases, &ks), want);
+        assert_eq!(msm_ba::msm_ba_safe(&bases, &ks), want);
+        assert_eq!(msm_ba::msm_ba_glv_safe(&bases, &ks), want);
     }
 }

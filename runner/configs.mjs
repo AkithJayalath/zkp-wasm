@@ -30,6 +30,14 @@ export const CONFIGS = {
   "ALL":   { "1": { kernel: "plain",        opt: `qap,ntt,${BEST_MSM}` }, all: { kernel: "threads",      opt: `qap,ntt,${BEST_MSM}` } },
   // Security evaluation only: ALL built with the zero-on-free heap (kernels feature "wipe").
   "ALL-Z": { "1": { kernel: "plain-wipe",   opt: `qap,ntt,${BEST_MSM}` }, all: { kernel: "threads-wipe", opt: `qap,ntt,${BEST_MSM}` } },
+  // Security fix: batch-affine with capped collision retries (kernels/src/msm_ba.rs, MAX_RETRY).
+  // Same techniques as T5.3/T5.4/ALL/ALL-W otherwise; those keep their measured code.
+  "T5.3S": { "1": { kernel: "plain",        opt: "msm:ba-safe" },  all: { kernel: "threads",      opt: "msm:ba-safe" } },
+  "T5.4S": { "1": { kernel: "plain",        opt: "msm:glv-safe" }, all: { kernel: "threads",      opt: "msm:glv-safe" } },
+  "ALL-S": { "1": { kernel: "plain",        opt: "qap,ntt,msm:ba-safe" }, all: { kernel: "threads",      opt: "qap,ntt,msm:ba-safe" } },
+  "ALL-SW": { "1": { kernel: "wide",        opt: "qap,ntt,msm:ba-safe" }, all: { kernel: "threads-wide", opt: "qap,ntt,msm:ba-safe" } },
+  // ALL-S with the zero-on-free heap: the fully hardened prover (both security fixes).
+  "ALL-SZ": { "1": { kernel: "plain-wipe",  opt: "qap,ntt,msm:ba-safe" }, all: { kernel: "threads-wipe", opt: "qap,ntt,msm:ba-safe" } },
   "ALL-W": { "1": { kernel: "wide",         opt: `qap,ntt,${BEST_MSM}` }, all: { kernel: "threads-wide", opt: `qap,ntt,${BEST_MSM}` } },
 };
 

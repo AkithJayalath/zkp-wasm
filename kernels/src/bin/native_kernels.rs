@@ -7,7 +7,8 @@
 //! Prints one JSON line per run (1 cold, `warmup` discarded, `runs` measured).
 //! Build without `--features threads` for the 1-thread reference, with it for all cores
 //! (rayon uses every logical core unless RAYON_NUM_THREADS is set).
-//! MSM_ALGO=ark|ba|glv picks the S5 algorithm (T5.1/T5.2, T5.3, T5.4); default ark.
+//! MSM_ALGO=ark|ba|glv|ba-safe|glv-safe picks the S5 algorithm (T5.1/T5.2, T5.3, T5.4,
+//! and the security-fix variants T5.3S, T5.4S); default ark.
 use std::time::Instant;
 use zkp_kernels::*;
 

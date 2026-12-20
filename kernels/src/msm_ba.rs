@@ -176,10 +176,32 @@ impl<P: SWCurveConfig> Buckets<P> {
         }
         sum
     }
+
+    /// Hardened variant: bucket j holds b[j] (affine) + extra[j] (projective spill).
+    fn reduce_with(&self, extra: &[Projective<P>]) -> Projective<P> {
+        let mut running = Projective::<P>::zero();
+        let mut sum = Projective::<P>::zero();
+        for (q, e) in self.b.iter().zip(extra.iter()).rev() {
+            if !q.infinity {
+                running += q;
+            }
+            running += e;
+            sum += running;
+        }
+        sum
+    }
 }
 
 /// One window: accumulate every point into its bucket, then reduce.
-fn window_sum<P: SWCurveConfig>(pts: &[Affine<P>], digits: &[i16], m: usize) -> Projective<P> {
+/// Hardened variant (`safe`): retry passes for collided points are capped. Points still
+/// waiting after MAX_RETRY passes are added to a per-bucket projective total instead
+/// (ordinary mixed additions, no one-per-batch rule). Many equal scalars send every point
+/// to one bucket; uncapped, that bucket takes one point per pass, so the passes (each
+/// re-scanning the waiting list) make the window O(n^2). Capped, the window stays O(n).
+/// Normal inputs finish within the cap, so they take exactly the same path as T5.3.
+const MAX_RETRY: usize = 2;
+
+fn window_sum<P: SWCurveConfig>(pts: &[Affine<P>], digits: &[i16], m: usize, safe: bool) -> Projective<P> {
     // A window that uses only a few buckets (the top window of the signed recoding, or
     // tiny MSMs) would put the same bucket in a batch again and again, leaving batches
     // of one or two additions that each pay a full inversion. Such windows use ordinary
@@ -202,7 +224,22 @@ fn window_sum<P: SWCurveConfig>(pts: &[Affine<P>], digits: &[i16], m: usize) -> 
     }
     bk.flush();
     // Retry deferred points until none are left (usually one or two short passes).
+    let mut passes = 0;
     while !deferred.is_empty() {
+        if safe && passes == MAX_RETRY {
+            // Spill what is still waiting into projective per-bucket totals.
+            let mut extra = vec![Projective::<P>::zero(); m];
+            for &i in &deferred {
+                let d = digits[i as usize];
+                if d > 0 {
+                    extra[d as usize - 1] += &pts[i as usize];
+                } else {
+                    extra[(-d) as usize - 1] -= &pts[i as usize];
+                }
+            }
+            return bk.reduce_with(&extra);
+        }
+        passes += 1;
         let mut again = Vec::new();
         for &i in &deferred {
             let d = digits[i as usize];
@@ -241,6 +278,11 @@ fn window_sum_projective<P: SWCurveConfig>(pts: &[Affine<P>], digits: &[i16], m:
 
 /// Core batch-affine Pippenger. `ks` are standard-form integers below 2^num_bits.
 pub fn msm_batch_affine<P: SWCurveConfig>(pts: &[Affine<P>], ks: &[BigInt<4>], num_bits: usize) -> Projective<P> {
+    msm_batch_affine_with(pts, ks, num_bits, false)
+}
+
+/// `safe` selects the hardened window (capped retries, see MAX_RETRY).
+pub fn msm_batch_affine_with<P: SWCurveConfig>(pts: &[Affine<P>], ks: &[BigInt<4>], num_bits: usize, safe: bool) -> Projective<P> {
     assert_eq!(pts.len(), ks.len());
     let n = pts.len();
     if n == 0 {
@@ -252,9 +294,9 @@ pub fn msm_batch_affine<P: SWCurveConfig>(pts: &[Affine<P>], ks: &[BigInt<4>], n
     let digits = signed_digits(ks, c, windows);
 
     #[cfg(feature = "threads")]
-    let sums: Vec<Projective<P>> = (0..windows).into_par_iter().map(|w| window_sum(pts, &digits[w * n..(w + 1) * n], m)).collect();
+    let sums: Vec<Projective<P>> = (0..windows).into_par_iter().map(|w| window_sum(pts, &digits[w * n..(w + 1) * n], m, safe)).collect();
     #[cfg(not(feature = "threads"))]
-    let sums: Vec<Projective<P>> = (0..windows).map(|w| window_sum(pts, &digits[w * n..(w + 1) * n], m)).collect();
+    let sums: Vec<Projective<P>> = (0..windows).map(|w| window_sum(pts, &digits[w * n..(w + 1) * n], m, safe)).collect();
 
     let mut total = Projective::<P>::zero();
     for s in sums.iter().rev() {
@@ -270,6 +312,12 @@ pub fn msm_batch_affine<P: SWCurveConfig>(pts: &[Affine<P>], ks: &[BigInt<4>], n
 pub fn msm_ba<P: SWCurveConfig>(bases: &[Affine<P>], ks: &[BigInt<4>]) -> Projective<P> {
     let bits = P::ScalarField::MODULUS_BIT_SIZE as usize;
     msm_batch_affine(bases, ks, bits)
+}
+
+/// T5.3S: batch-affine MSM with capped retries (no quadratic worst case on repeated scalars).
+pub fn msm_ba_safe<P: SWCurveConfig>(bases: &[Affine<P>], ks: &[BigInt<4>]) -> Projective<P> {
+    let bits = P::ScalarField::MODULUS_BIT_SIZE as usize;
+    msm_batch_affine_with(bases, ks, bits, true)
 }
 
 /// Fast GLV scalar split (Babai rounding with precomputed constants), the way native
@@ -353,6 +401,21 @@ pub fn msm_ba_glv<P: GLVConfig>(bases: &[Affine<P>], ks: &[BigInt<4>]) -> Projec
 where
     P::ScalarField: PrimeField<BigInt = BigInt<4>>,
 {
+    msm_ba_glv_with(bases, ks, false)
+}
+
+/// T5.4S: GLV split, then the hardened batch-affine MSM.
+pub fn msm_ba_glv_safe<P: GLVConfig>(bases: &[Affine<P>], ks: &[BigInt<4>]) -> Projective<P>
+where
+    P::ScalarField: PrimeField<BigInt = BigInt<4>>,
+{
+    msm_ba_glv_with(bases, ks, true)
+}
+
+fn msm_ba_glv_with<P: GLVConfig>(bases: &[Affine<P>], ks: &[BigInt<4>], safe: bool) -> Projective<P>
+where
+    P::ScalarField: PrimeField<BigInt = BigInt<4>>,
+{
     let n = bases.len();
     let g = GlvSplit::<P>::new();
     let split = |i: usize| -> (Affine<P>, BigInt<4>, Affine<P>, BigInt<4>) {
@@ -378,7 +441,7 @@ where
         pts.push(p2);
         sc.push(k2);
     }
-    msm_batch_affine(&pts, &sc, maxbits.max(1) as usize)
+    msm_batch_affine_with(&pts, &sc, maxbits.max(1) as usize, safe)
 }
 
 #[cfg(test)]

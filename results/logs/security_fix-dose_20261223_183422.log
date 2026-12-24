@@ -1,0 +1,47 @@
+=== 18:34:22 native dose table -> results/security_equal_dose_k16.csv
+   Compiling zeroize v1.9.1
+   Compiling ark-serialize v0.5.0
+   Compiling ark-ff v0.5.0
+   Compiling ark-poly v0.5.0
+   Compiling ark-ec v0.5.0
+   Compiling ark-bn254 v0.5.0
+   Compiling zkp-kernels v0.1.0 (/home/akith/research/zkp/kernels)
+    Finished `release` profile [optimized] target(s) in 23.70s
+     Running `target/release/examples/equal_dose 16`
+n      share_pct  algo      ms
+65536  0          ark       822.2
+65536  0          ba        564.9
+65536  0          ba-safe   566.1
+65536  0          glv       586.4
+65536  0          glv-safe  581.6
+65536  0.1        ark       822.5
+65536  0.1        ba        567.0
+65536  0.1        ba-safe   566.9
+65536  0.1        glv       576.6
+65536  0.1        glv-safe  574.2
+65536  1          ark       817.1
+65536  1          ba        648.7
+65536  1          ba-safe   568.9
+65536  1          glv       604.9
+65536  1          glv-safe  575.2
+65536  5          ark       817.6
+65536  5          ba        2116.6
+65536  5          ba-safe   578.0
+65536  5          glv       1761.1
+65536  5          glv-safe  583.7
+65536  20         ark       811.9
+65536  20         ba        19585.3
+65536  20         ba-safe   615.6
+65536  20         glv       22437.3
+65536  20         glv-safe  622.2
+65536  50         ark       804.1
+65536  50         ba        103119.1
+65536  50         ba-safe   678.3
+65536  50         glv       123496.2
+65536  50         glv-safe  684.6
+65536  100        ark       741.7
+65536  100        ba        223765.8
+65536  100        ba-safe   713.8
+65536  100        glv       419710.5
+65536  100        glv-safe  764.8
+Done 18:50:26. Next: python analysis/analyze_security.py

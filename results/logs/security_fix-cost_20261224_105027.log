@@ -1,0 +1,17 @@
+=== 10:50:27 node runner/chrome_bench.mjs --config ALL --circuit c1_20 --threads 1 --runs 10 --warmup 5 --out security_fix.jsonl
+chrome ALL c1_20 threads=1: 10 warm runs | median total 103384.4 ms | median prove 102245.0 ms | all proofs verified: true
+=== 11:18:57 node runner/chrome_bench.mjs --config ALL-S --circuit c1_20 --threads all --runs 10 --warmup 5 --out security_fix.jsonl
+chrome ALL-S c1_20 threads=all: 10 warm runs | median total 55705.0 ms | median prove 54588.5 ms | all proofs verified: true
+=== 11:35:24 node runner/chrome_bench.mjs --config ALL-S --circuit c1_18 --threads 1 --runs 10 --warmup 5 --out security_fix.jsonl
+chrome ALL-S c1_18 threads=1: 10 warm runs | median total 29223.1 ms | median prove 28925.3 ms | all proofs verified: true
+=== 11:44:00 node runner/chrome_bench.mjs --config ALL-S --circuit c1_18 --threads all --runs 10 --warmup 5 --out security_fix.jsonl
+chrome ALL-S c1_18 threads=all: 10 warm runs | median total 15507.9 ms | median prove 15200.2 ms | all proofs verified: true
+=== 11:49:43 node runner/chrome_bench.mjs --config ALL --circuit c1_20 --threads all --runs 10 --warmup 5 --out security_fix.jsonl
+chrome ALL c1_20 threads=all: 10 warm runs | median total 57175.1 ms | median prove 56044.1 ms | all proofs verified: true
+=== 12:06:34 node runner/chrome_bench.mjs --config ALL-S --circuit c1_20 --threads 1 --runs 10 --warmup 5 --out security_fix.jsonl
+chrome ALL-S c1_20 threads=1: 10 warm runs | median total 101149.1 ms | median prove 100031.0 ms | all proofs verified: true
+=== 12:34:27 node runner/chrome_bench.mjs --config ALL --circuit c1_18 --threads 1 --runs 10 --warmup 5 --out security_fix.jsonl
+chrome ALL c1_18 threads=1: 10 warm runs | median total 29474.8 ms | median prove 29164.2 ms | all proofs verified: true
+=== 12:43:12 node runner/chrome_bench.mjs --config ALL --circuit c1_18 --threads all --runs 10 --warmup 5 --out security_fix.jsonl
+chrome ALL c1_18 threads=all: 10 warm runs | median total 15900.0 ms | median prove 15578.8 ms | all proofs verified: true
+Done 12:49:00. Next: python analysis/analyze_security.py

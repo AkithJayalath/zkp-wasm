@@ -1,5 +1,8 @@
 circuit,threads,config,checks,passed,all_passed
 c1_16,1,ALL,10,10,True
+c1_16,1,ALL-S,10,10,True
+c1_16,1,ALL-SW,10,10,True
+c1_16,1,ALL-SZ,10,10,True
 c1_16,1,ALL-W,10,10,True
 c1_16,1,ALL-Z,10,10,True
 c1_16,1,B1,10,10,True
@@ -8,8 +11,13 @@ c1_16,1,T4.1,10,10,True
 c1_16,1,T5.1,10,10,True
 c1_16,1,T5.2,10,10,True
 c1_16,1,T5.3,10,10,True
+c1_16,1,T5.3S,10,10,True
 c1_16,1,T5.4,10,10,True
+c1_16,1,T5.4S,10,10,True
 c1_16,all,ALL,10,10,True
+c1_16,all,ALL-S,10,10,True
+c1_16,all,ALL-SW,10,10,True
+c1_16,all,ALL-SZ,10,10,True
 c1_16,all,ALL-W,10,10,True
 c1_16,all,ALL-Z,10,10,True
 c1_16,all,B1,10,10,True
@@ -20,8 +28,12 @@ c1_16,all,T4.2,10,10,True
 c1_16,all,T5.1,10,10,True
 c1_16,all,T5.2,10,10,True
 c1_16,all,T5.3,10,10,True
+c1_16,all,T5.3S,10,10,True
 c1_16,all,T5.4,10,10,True
+c1_16,all,T5.4S,10,10,True
 c2_16,1,ALL,10,10,True
+c2_16,1,ALL-S,10,10,True
+c2_16,1,ALL-SZ,10,10,True
 c2_16,1,ALL-W,10,10,True
 c2_16,1,ALL-Z,10,10,True
 c2_16,1,B1,10,10,True

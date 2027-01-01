@@ -1,0 +1,5 @@
+firefox@stable_162.0.2 tools/browsers/firefox/linux-stable_162.0.2/firefox/firefox
+Firefox: /home/akith/research/zkp/tools/browsers/firefox/linux-stable_162.0.2/firefox/firefox
+[6354] Sandbox: CanCreateUserNamespace() unshare(CLONE_NEWPID): EPERM
+Mozilla Firefox 162.0.2
+Done 11:33:12 (install). Log: results/logs/firefox_install_20270101_113217.log

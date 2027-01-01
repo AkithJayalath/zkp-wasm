@@ -1,0 +1,393 @@
+Firefox: /home/akith/research/zkp/tools/browsers/firefox/linux-stable_162.0.2/firefox/firefox (Mozilla Firefox 162.0.2)
+=== 12:23:12 node runner/chrome_bench.mjs --circuit c1_12 --threads all --runs 3 --warmup 1 --out smoke.jsonl
+firefox c1_12 threads=all: 3 warm runs | median total 581.3 ms | median prove 551.0 ms | all proofs verified: true
+=== 12:23:21 node runner/chrome_check.mjs --circuit c1_12 --config T5.1 --threads 1
+  PASS  A_T byte-identical
+  PASS  B_T byte-identical
+  PASS  C_T byte-identical
+  PASS  Aodd_T byte-identical
+  PASS  Bodd_T byte-identical
+  PASS  Codd_T byte-identical
+  PASS  Podd_T byte-identical
+  PASS  msm_A same point
+  PASS  msm_B1 same point
+  PASS  msm_B2 same point
+  PASS  msm_C same point
+  PASS  msm_H same point
+  PASS  proof verifies
+  PASS  public signals equal
+ALL CHECKS PASSED: c1_12 T5.1 kernel=plain (plain, 1 thread(s)) opt=msm threads=1 | firefox 162.0.2
+=== 12:23:28 node runner/chrome_check.mjs --circuit c1_12 --config T5.2 --threads 1
+  PASS  A_T byte-identical
+  PASS  B_T byte-identical
+  PASS  C_T byte-identical
+  PASS  Aodd_T byte-identical
+  PASS  Bodd_T byte-identical
+  PASS  Codd_T byte-identical
+  PASS  Podd_T byte-identical
+  PASS  msm_A same point
+  PASS  msm_B1 same point
+  PASS  msm_B2 same point
+  PASS  msm_C same point
+  PASS  msm_H same point
+  PASS  proof verifies
+  PASS  public signals equal
+ALL CHECKS PASSED: c1_12 T5.2 kernel=wide (wide-arithmetic, 1 thread(s)) opt=msm threads=1 | firefox 162.0.2
+=== 12:23:35 node runner/chrome_check.mjs --circuit c1_12 --config T5.3 --threads 1
+  PASS  A_T byte-identical
+  PASS  B_T byte-identical
+  PASS  C_T byte-identical
+  PASS  Aodd_T byte-identical
+  PASS  Bodd_T byte-identical
+  PASS  Codd_T byte-identical
+  PASS  Podd_T byte-identical
+  PASS  msm_A same point
+  PASS  msm_B1 same point
+  PASS  msm_B2 same point
+  PASS  msm_C same point
+  PASS  msm_H same point
+  PASS  proof verifies
+  PASS  public signals equal
+ALL CHECKS PASSED: c1_12 T5.3 kernel=plain (plain, 1 thread(s)) opt=msm:ba threads=1 | firefox 162.0.2
+=== 12:23:42 node runner/chrome_check.mjs --circuit c1_12 --config T5.4 --threads 1
+  PASS  A_T byte-identical
+  PASS  B_T byte-identical
+  PASS  C_T byte-identical
+  PASS  Aodd_T byte-identical
+  PASS  Bodd_T byte-identical
+  PASS  Codd_T byte-identical
+  PASS  Podd_T byte-identical
+  PASS  msm_A same point
+  PASS  msm_B1 same point
+  PASS  msm_B2 same point
+  PASS  msm_C same point
+  PASS  msm_H same point
+  PASS  proof verifies
+  PASS  public signals equal
+ALL CHECKS PASSED: c1_12 T5.4 kernel=plain (plain, 1 thread(s)) opt=msm:glv threads=1 | firefox 162.0.2
+=== 12:23:50 node runner/chrome_check.mjs --circuit c1_12 --config T4.1 --threads 1
+  PASS  A_T byte-identical
+  PASS  B_T byte-identical
+  PASS  C_T byte-identical
+  PASS  Aodd_T byte-identical
+  PASS  Bodd_T byte-identical
+  PASS  Codd_T byte-identical
+  PASS  Podd_T byte-identical
+  PASS  msm_A same point
+  PASS  msm_B1 same point
+  PASS  msm_B2 same point
+  PASS  msm_C same point
+  PASS  msm_H same point
+  PASS  proof verifies
+  PASS  public signals equal
+ALL CHECKS PASSED: c1_12 T4.1 kernel=plain (plain, 1 thread(s)) opt=ntt threads=1 | firefox 162.0.2
+=== 12:23:57 node runner/chrome_check.mjs --circuit c1_12 --config T3.1 --threads 1
+  PASS  A_T byte-identical
+  PASS  B_T byte-identical
+  PASS  C_T byte-identical
+  PASS  Aodd_T byte-identical
+  PASS  Bodd_T byte-identical
+  PASS  Codd_T byte-identical
+  PASS  Podd_T byte-identical
+  PASS  msm_A same point
+  PASS  msm_B1 same point
+  PASS  msm_B2 same point
+  PASS  msm_C same point
+  PASS  msm_H same point
+  PASS  proof verifies
+  PASS  public signals equal
+ALL CHECKS PASSED: c1_12 T3.1 kernel=plain (plain, 1 thread(s)) opt=qap threads=1 | firefox 162.0.2
+=== 12:24:04 node runner/chrome_check.mjs --circuit c1_12 --config ALL --threads 1
+  PASS  A_T byte-identical
+  PASS  B_T byte-identical
+  PASS  C_T byte-identical
+  PASS  Aodd_T byte-identical
+  PASS  Bodd_T byte-identical
+  PASS  Codd_T byte-identical
+  PASS  Podd_T byte-identical
+  PASS  msm_A same point
+  PASS  msm_B1 same point
+  PASS  msm_B2 same point
+  PASS  msm_C same point
+  PASS  msm_H same point
+  PASS  proof verifies
+  PASS  public signals equal
+ALL CHECKS PASSED: c1_12 ALL kernel=plain (plain, 1 thread(s)) opt=qap,ntt,msm:ba threads=1 | firefox 162.0.2
+=== 12:24:11 node runner/chrome_check.mjs --circuit c1_12 --config ALL-W --threads 1
+  PASS  A_T byte-identical
+  PASS  B_T byte-identical
+  PASS  C_T byte-identical
+  PASS  Aodd_T byte-identical
+  PASS  Bodd_T byte-identical
+  PASS  Codd_T byte-identical
+  PASS  Podd_T byte-identical
+  PASS  msm_A same point
+  PASS  msm_B1 same point
+  PASS  msm_B2 same point
+  PASS  msm_C same point
+  PASS  msm_H same point
+  PASS  proof verifies
+  PASS  public signals equal
+ALL CHECKS PASSED: c1_12 ALL-W kernel=wide (wide-arithmetic, 1 thread(s)) opt=qap,ntt,msm:ba threads=1 | firefox 162.0.2
+=== 12:24:19 node runner/chrome_check.mjs --circuit c1_12 --config ALL-S --threads 1
+  PASS  A_T byte-identical
+  PASS  B_T byte-identical
+  PASS  C_T byte-identical
+  PASS  Aodd_T byte-identical
+  PASS  Bodd_T byte-identical
+  PASS  Codd_T byte-identical
+  PASS  Podd_T byte-identical
+  PASS  msm_A same point
+  PASS  msm_B1 same point
+  PASS  msm_B2 same point
+  PASS  msm_C same point
+  PASS  msm_H same point
+  PASS  proof verifies
+  PASS  public signals equal
+ALL CHECKS PASSED: c1_12 ALL-S kernel=plain (plain, 1 thread(s)) opt=qap,ntt,msm:ba-safe threads=1 | firefox 162.0.2
+=== 12:24:26 node runner/chrome_check.mjs --circuit c1_12 --config ALL-SZ --threads 1
+  PASS  A_T byte-identical
+  PASS  B_T byte-identical
+  PASS  C_T byte-identical
+  PASS  Aodd_T byte-identical
+  PASS  Bodd_T byte-identical
+  PASS  Codd_T byte-identical
+  PASS  Podd_T byte-identical
+  PASS  msm_A same point
+  PASS  msm_B1 same point
+  PASS  msm_B2 same point
+  PASS  msm_C same point
+  PASS  msm_H same point
+  PASS  proof verifies
+  PASS  public signals equal
+ALL CHECKS PASSED: c1_12 ALL-SZ kernel=plain-wipe (wipe, 1 thread(s)) opt=qap,ntt,msm:ba-safe threads=1 | firefox 162.0.2
+=== 12:24:33 node runner/chrome_check.mjs --circuit c1_12 --config T5.1 --threads all
+  PASS  A_T byte-identical
+  PASS  B_T byte-identical
+  PASS  C_T byte-identical
+  PASS  Aodd_T byte-identical
+  PASS  Bodd_T byte-identical
+  PASS  Codd_T byte-identical
+  PASS  Podd_T byte-identical
+  PASS  msm_A same point
+  PASS  msm_B1 same point
+  PASS  msm_B2 same point
+  PASS  msm_C same point
+  PASS  msm_H same point
+  PASS  proof verifies
+  PASS  public signals equal
+ALL CHECKS PASSED: c1_12 T5.1 kernel=threads (threads, 4 thread(s)) opt=msm threads=all | firefox 162.0.2
+=== 12:24:39 node runner/chrome_check.mjs --circuit c1_12 --config T5.2 --threads all
+  PASS  A_T byte-identical
+  PASS  B_T byte-identical
+  PASS  C_T byte-identical
+  PASS  Aodd_T byte-identical
+  PASS  Bodd_T byte-identical
+  PASS  Codd_T byte-identical
+  PASS  Podd_T byte-identical
+  PASS  msm_A same point
+  PASS  msm_B1 same point
+  PASS  msm_B2 same point
+  PASS  msm_C same point
+  PASS  msm_H same point
+  PASS  proof verifies
+  PASS  public signals equal
+ALL CHECKS PASSED: c1_12 T5.2 kernel=threads-wide (threads+wide-arithmetic, 4 thread(s)) opt=msm threads=all | firefox 162.0.2
+=== 12:24:46 node runner/chrome_check.mjs --circuit c1_12 --config T5.3 --threads all
+  PASS  A_T byte-identical
+  PASS  B_T byte-identical
+  PASS  C_T byte-identical
+  PASS  Aodd_T byte-identical
+  PASS  Bodd_T byte-identical
+  PASS  Codd_T byte-identical
+  PASS  Podd_T byte-identical
+  PASS  msm_A same point
+  PASS  msm_B1 same point
+  PASS  msm_B2 same point
+  PASS  msm_C same point
+  PASS  msm_H same point
+  PASS  proof verifies
+  PASS  public signals equal
+ALL CHECKS PASSED: c1_12 T5.3 kernel=threads (threads, 4 thread(s)) opt=msm:ba threads=all | firefox 162.0.2
+=== 12:24:52 node runner/chrome_check.mjs --circuit c1_12 --config T5.4 --threads all
+  PASS  A_T byte-identical
+  PASS  B_T byte-identical
+  PASS  C_T byte-identical
+  PASS  Aodd_T byte-identical
+  PASS  Bodd_T byte-identical
+  PASS  Codd_T byte-identical
+  PASS  Podd_T byte-identical
+  PASS  msm_A same point
+  PASS  msm_B1 same point
+  PASS  msm_B2 same point
+  PASS  msm_C same point
+  PASS  msm_H same point
+  PASS  proof verifies
+  PASS  public signals equal
+ALL CHECKS PASSED: c1_12 T5.4 kernel=threads (threads, 4 thread(s)) opt=msm:glv threads=all | firefox 162.0.2
+=== 12:24:58 node runner/chrome_check.mjs --circuit c1_12 --config T4.1 --threads all
+  PASS  A_T byte-identical
+  PASS  B_T byte-identical
+  PASS  C_T byte-identical
+  PASS  Aodd_T byte-identical
+  PASS  Bodd_T byte-identical
+  PASS  Codd_T byte-identical
+  PASS  Podd_T byte-identical
+  PASS  msm_A same point
+  PASS  msm_B1 same point
+  PASS  msm_B2 same point
+  PASS  msm_C same point
+  PASS  msm_H same point
+  PASS  proof verifies
+  PASS  public signals equal
+ALL CHECKS PASSED: c1_12 T4.1 kernel=plain (plain, 1 thread(s)) opt=ntt threads=all | firefox 162.0.2
+=== 12:25:04 node runner/chrome_check.mjs --circuit c1_12 --config T3.1 --threads all
+  PASS  A_T byte-identical
+  PASS  B_T byte-identical
+  PASS  C_T byte-identical
+  PASS  Aodd_T byte-identical
+  PASS  Bodd_T byte-identical
+  PASS  Codd_T byte-identical
+  PASS  Podd_T byte-identical
+  PASS  msm_A same point
+  PASS  msm_B1 same point
+  PASS  msm_B2 same point
+  PASS  msm_C same point
+  PASS  msm_H same point
+  PASS  proof verifies
+  PASS  public signals equal
+ALL CHECKS PASSED: c1_12 T3.1 kernel=plain (plain, 1 thread(s)) opt=qap threads=all | firefox 162.0.2
+=== 12:25:11 node runner/chrome_check.mjs --circuit c1_12 --config ALL --threads all
+  PASS  A_T byte-identical
+  PASS  B_T byte-identical
+  PASS  C_T byte-identical
+  PASS  Aodd_T byte-identical
+  PASS  Bodd_T byte-identical
+  PASS  Codd_T byte-identical
+  PASS  Podd_T byte-identical
+  PASS  msm_A same point
+  PASS  msm_B1 same point
+  PASS  msm_B2 same point
+  PASS  msm_C same point
+  PASS  msm_H same point
+  PASS  proof verifies
+  PASS  public signals equal
+ALL CHECKS PASSED: c1_12 ALL kernel=threads (threads, 4 thread(s)) opt=qap,ntt,msm:ba threads=all | firefox 162.0.2
+=== 12:25:17 node runner/chrome_check.mjs --circuit c1_12 --config ALL-W --threads all
+  PASS  A_T byte-identical
+  PASS  B_T byte-identical
+  PASS  C_T byte-identical
+  PASS  Aodd_T byte-identical
+  PASS  Bodd_T byte-identical
+  PASS  Codd_T byte-identical
+  PASS  Podd_T byte-identical
+  PASS  msm_A same point
+  PASS  msm_B1 same point
+  PASS  msm_B2 same point
+  PASS  msm_C same point
+  PASS  msm_H same point
+  PASS  proof verifies
+  PASS  public signals equal
+ALL CHECKS PASSED: c1_12 ALL-W kernel=threads-wide (threads+wide-arithmetic, 4 thread(s)) opt=qap,ntt,msm:ba threads=all | firefox 162.0.2
+=== 12:25:23 node runner/chrome_check.mjs --circuit c1_12 --config ALL-S --threads all
+  PASS  A_T byte-identical
+  PASS  B_T byte-identical
+  PASS  C_T byte-identical
+  PASS  Aodd_T byte-identical
+  PASS  Bodd_T byte-identical
+  PASS  Codd_T byte-identical
+  PASS  Podd_T byte-identical
+  PASS  msm_A same point
+  PASS  msm_B1 same point
+  PASS  msm_B2 same point
+  PASS  msm_C same point
+  PASS  msm_H same point
+  PASS  proof verifies
+  PASS  public signals equal
+ALL CHECKS PASSED: c1_12 ALL-S kernel=threads (threads, 4 thread(s)) opt=qap,ntt,msm:ba-safe threads=all | firefox 162.0.2
+=== 12:25:30 node runner/chrome_check.mjs --circuit c1_12 --config ALL-SZ --threads all
+  PASS  A_T byte-identical
+  PASS  B_T byte-identical
+  PASS  C_T byte-identical
+  PASS  Aodd_T byte-identical
+  PASS  Bodd_T byte-identical
+  PASS  Codd_T byte-identical
+  PASS  Podd_T byte-identical
+  PASS  msm_A same point
+  PASS  msm_B1 same point
+  PASS  msm_B2 same point
+  PASS  msm_C same point
+  PASS  msm_H same point
+  PASS  proof verifies
+  PASS  public signals equal
+ALL CHECKS PASSED: c1_12 ALL-SZ kernel=threads-wipe (threads+wipe, 4 thread(s)) opt=qap,ntt,msm:ba-safe threads=all | firefox 162.0.2
+=== 12:25:36 node runner/chrome_check.mjs --circuit c1_12 --config T4.2 --threads all
+  PASS  A_T byte-identical
+  PASS  B_T byte-identical
+  PASS  C_T byte-identical
+  PASS  Aodd_T byte-identical
+  PASS  Bodd_T byte-identical
+  PASS  Codd_T byte-identical
+  PASS  Podd_T byte-identical
+  PASS  msm_A same point
+  PASS  msm_B1 same point
+  PASS  msm_B2 same point
+  PASS  msm_C same point
+  PASS  msm_H same point
+  PASS  proof verifies
+  PASS  public signals equal
+ALL CHECKS PASSED: c1_12 T4.2 kernel=threads (threads, 4 thread(s)) opt=ntt threads=all | firefox 162.0.2
+=== 12:25:43 node runner/chrome_check.mjs --circuit c1_12 --config T3.2 --threads all
+  PASS  A_T byte-identical
+  PASS  B_T byte-identical
+  PASS  C_T byte-identical
+  PASS  Aodd_T byte-identical
+  PASS  Bodd_T byte-identical
+  PASS  Codd_T byte-identical
+  PASS  Podd_T byte-identical
+  PASS  msm_A same point
+  PASS  msm_B1 same point
+  PASS  msm_B2 same point
+  PASS  msm_C same point
+  PASS  msm_H same point
+  PASS  proof verifies
+  PASS  public signals equal
+ALL CHECKS PASSED: c1_12 T3.2 kernel=threads (threads, 4 thread(s)) opt=qap threads=all | firefox 162.0.2
+=== 12:25:49 node runner/deploy_check.mjs --circuit c1_12
+=== firefox | cross-origin isolation ON  | wide arithmetic ON 
+  threads       loads (threads)
+  wide          loads (wide-arithmetic)
+  threads-wide  loads (threads+wide-arithmetic)
+  plain         loads (plain)
+  fallback picks threads-wide; its proof verifies: true
+=== firefox | cross-origin isolation ON  | wide arithmetic OFF
+  threads       loads (threads)
+  wide          does not load: wasm validation error: at offset 2370: unrecognized opcode: fc 14
+  threads-wide  does not load: wasm validation error: at offset 25395: unrecognized opcode: fc 14
+  plain         loads (plain)
+  fallback picks threads because: browser rejects wide-arithmetic WASM: no wide multiply; its proof verifies: true
+=== firefox | cross-origin isolation OFF | wide arithmetic ON 
+PAGE ERROR (firefox): DataCloneError: The WebAssembly.Memory object cannot be serialized. The Cross-Origin-Opener-Policy and Cross-Origin-Embedder-Policy HTTP headers can be used to enable this.
+PAGE ERROR (firefox): DataCloneError: The WebAssembly.Memory object cannot be serialized. The Cross-Origin-Opener-Policy and Cross-Origin-Embedder-Policy HTTP headers can be used to enable this.
+PAGE ERROR (firefox): DataCloneError: The WebAssembly.Memory object cannot be serialized. The Cross-Origin-Opener-Policy and Cross-Origin-Embedder-Policy HTTP headers can be used to enable this.
+PAGE ERROR (firefox): DataCloneError: The WebAssembly.Memory object cannot be serialized. The Cross-Origin-Opener-Policy and Cross-Origin-Embedder-Policy HTTP headers can be used to enable this.
+PAGE ERROR (firefox): DataCloneError: The WebAssembly.Memory object cannot be serialized. The Cross-Origin-Opener-Policy and Cross-Origin-Embedder-Policy HTTP headers can be used to enable this.
+PAGE ERROR (firefox): DataCloneError: The WebAssembly.Memory object cannot be serialized. The Cross-Origin-Opener-Policy and Cross-Origin-Embedder-Policy HTTP headers can be used to enable this.
+  threads       does not load: The WebAssembly.Memory object cannot be serialized. The Cross-Origin-Opener-Policy and Cross-Origin-Embedder-Policy HTTP headers can be used to enable this.
+  wide          loads (wide-arithmetic)
+  threads-wide  does not load: The WebAssembly.Memory object cannot be serialized. The Cross-Origin-Opener-Policy and Cross-Origin-Embedder-Policy HTTP headers can be used to enable this.
+  plain         loads (plain)
+  fallback picks wide because: no cross-origin isolation (SharedArrayBuffer unavailable): no thread pool; its proof verifies: true
+=== firefox | cross-origin isolation OFF | wide arithmetic OFF
+PAGE ERROR (firefox): DataCloneError: The WebAssembly.Memory object cannot be serialized. The Cross-Origin-Opener-Policy and Cross-Origin-Embedder-Policy HTTP headers can be used to enable this.
+PAGE ERROR (firefox): DataCloneError: The WebAssembly.Memory object cannot be serialized. The Cross-Origin-Opener-Policy and Cross-Origin-Embedder-Policy HTTP headers can be used to enable this.
+PAGE ERROR (firefox): DataCloneError: The WebAssembly.Memory object cannot be serialized. The Cross-Origin-Opener-Policy and Cross-Origin-Embedder-Policy HTTP headers can be used to enable this.
+  threads       does not load: The WebAssembly.Memory object cannot be serialized. The Cross-Origin-Opener-Policy and Cross-Origin-Embedder-Policy HTTP headers can be used to enable this.
+  wide          does not load: wasm validation error: at offset 36954: unrecognized opcode: fc 14
+  threads-wide  does not load: wasm validation error: at offset 3752: unrecognized opcode: fc 14
+  plain         loads (plain)
+  fallback picks plain because: no cross-origin isolation (SharedArrayBuffer unavailable): no thread pool; browser rejects wide-arithmetic WASM: no wide multiply; its proof verifies: true
+
+DEPLOYMENT CHECK: the fallback proved correctly in every setting
+SMOKE TEST PASSED: Firefox runs every configuration. Next: bench mode on, then rq1.
+Done 12:26:11 (smoke). Log: results/logs/firefox_smoke_20270101_122311.log

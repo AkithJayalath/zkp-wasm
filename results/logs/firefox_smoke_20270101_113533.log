@@ -1,0 +1,36 @@
+Firefox: /home/akith/research/zkp/tools/browsers/firefox/linux-stable_162.0.2/firefox/firefox (Mozilla Firefox 162.0.2)
+=== 11:35:34 node runner/chrome_bench.mjs --circuit c1_12 --threads all --runs 3 --warmup 1 --out smoke.jsonl
+firefox c1_12 threads=all: 3 warm runs | median total 626.6 ms | median prove 602.1 ms | all proofs verified: true
+=== 11:35:42 node runner/chrome_check.mjs --circuit c1_12 --config T5.1 --threads 1
+  PASS  A_T byte-identical
+  PASS  B_T byte-identical
+  PASS  C_T byte-identical
+  PASS  Aodd_T byte-identical
+  PASS  Bodd_T byte-identical
+  PASS  Codd_T byte-identical
+  PASS  Podd_T byte-identical
+  PASS  msm_A same point
+  PASS  msm_B1 same point
+  PASS  msm_B2 same point
+  PASS  msm_C same point
+  PASS  msm_H same point
+  PASS  proof verifies
+  PASS  public signals equal
+ALL CHECKS PASSED: c1_12 T5.1 kernel=plain (plain, 1 thread(s)) opt=msm threads=1 | firefox 162.0.2
+=== 11:35:49 node runner/chrome_check.mjs --circuit c1_12 --config T5.2 --threads 1
+  PASS  A_T byte-identical
+  PASS  B_T byte-identical
+  PASS  C_T byte-identical
+  PASS  Aodd_T byte-identical
+  PASS  Bodd_T byte-identical
+  PASS  Codd_T byte-identical
+  PASS  Podd_T byte-identical
+  PASS  msm_A same point
+  PASS  msm_B1 same point
+  PASS  msm_B2 same point
+  PASS  msm_C same point
+  PASS  msm_H same point
+  PASS  proof verifies
+  PASS  public signals equal
+ALL CHECKS PASSED: c1_12 T5.2 kernel=wide (wide-arithmetic, 1 thread(s)) opt=msm threads=1 | firefox 162.0.2
+=== 11:35:56 node runner/chrome_check.mjs --circuit c1_12 --config T5.3 --threads 1

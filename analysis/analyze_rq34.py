@@ -4,6 +4,9 @@
     python analysis/analyze_rq34.py          # C1 circuits (default)
     python analysis/analyze_rq34.py c2_      # generality check circuits
 
+BROWSER=firefox python analysis/analyze_rq34.py   # the same, for the Firefox runs
+                                                   (results/raw/firefox/ -> results/summary/firefox/)
+
 Reads   results/raw/chrome_opt.jsonl     optimised configurations (+ B1 re-runs)
         results/raw/chrome.jsonl         October B1 baseline (used where no B1 re-run exists)
         results/raw/native.jsonl         Rapidsnark (for gap closure G)
@@ -21,6 +24,7 @@ Definitions (guide, section 6):
 """
 from pathlib import Path
 import json
+import os
 import sys
 
 import numpy as np
@@ -32,6 +36,14 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW, SUMMARY, FIGS = ROOT / "results/raw", ROOT / "results/summary", ROOT / "results/figures"
+# BROWSER=firefox: browser files come from results/raw/firefox/ (firefox_opt.jsonl, firefox.jsonl,
+# micro.jsonl); native files stay in results/raw/. Outputs go to results/summary/firefox/ and
+# results/figures/firefox/, so the Chrome tables and figures are never overwritten.
+BR = os.environ.get("BROWSER", "chrome").lower()
+BR_NAME = {"chrome": "Chrome", "firefox": "Firefox"}[BR]
+RAW_BR = RAW if BR == "chrome" else RAW / BR
+if BR != "chrome":
+    SUMMARY, FIGS = SUMMARY / BR, FIGS / BR
 PREFIX = sys.argv[1] if len(sys.argv) > 1 else "c1_"
 TAG = ""
 if PREFIX != "c1_":   # other circuit families get their own subfolders (never overwrite C1)
@@ -57,7 +69,11 @@ plt.rcParams.update({
 
 
 def read_jsonl(name):
-    f = RAW / name
+    # browser-side files (chrome*.jsonl, micro.jsonl) come from the selected browser's folder
+    if name.startswith("chrome") or name == "micro.jsonl":
+        f = RAW_BR / name.replace("chrome", BR, 1)
+    else:
+        f = RAW / name
     if not f.exists():
         return pd.DataFrame()
     return pd.DataFrame([json.loads(x) for x in f.read_text().splitlines() if x.strip()])
@@ -121,7 +137,7 @@ def load():
         old["config"] = "B1"
         have = set(map(tuple, opt.loc[opt.config == "B1", ["circuit", "threads"]].values))
         old = old[[tuple(x) not in have for x in old[["circuit", "threads"]].values]]
-        old["b1_source"] = "October"
+        old["b1_source"] = "October" if BR == "chrome" else "baseline run"
     opt["b1_source"] = np.where(opt["config"] == "B1", "re-run", "")
     df = pd.concat([opt, old], ignore_index=True) if not old.empty else opt
     df = df[(df["phase"] == "warm")]
@@ -253,10 +269,10 @@ def ported_msm(df, nk_all):
             if o.empty:
                 continue
             row = {"circuit": circ, "k": int(o.k.iloc[0]), "threads": th, "config": cfg, "msm_algo": algo,
-                   "chrome_S5_ms": o["msm"].median()}
+                   f"{BR}_S5_ms": o["msm"].median()}
             if not base.empty:
-                row["chrome_gain_vs_T5.1"] = base["msm"].median() / o["msm"].median()
-                row["chrome_gain_ci95_lo"], row["chrome_gain_ci95_hi"] = ci(boot_median(base["msm"].to_numpy()) / boot_median(o["msm"].to_numpy()))
+                row[f"{BR}_gain_vs_T5.1"] = base["msm"].median() / o["msm"].median()
+                row[f"{BR}_gain_ci95_lo"], row[f"{BR}_gain_ci95_hi"] = ci(boot_median(base["msm"].to_numpy()) / boot_median(o["msm"].to_numpy()))
             n = x[x.msm_algo == algo] if not x.empty else pd.DataFrame()
             if not n.empty:
                 row["native_S5_ms"] = n["msm"].median()

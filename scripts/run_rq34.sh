@@ -9,7 +9,9 @@
 #   PREFIX=c2 SIZES="16 18" bash scripts/run_rq34.sh B1 ALL     # generality check (week 8)
 #
 # Configurations not defined for a thread setting (T4.2 and T3.2 on 1 thread) are skipped.
-# Results: results/raw/chrome_opt.jsonl ; log: results/logs/rq34_*.log
+# BROWSER=firefox runs the same configurations in Firefox (scripts/run_firefox.sh).
+# Results: results/raw/chrome_opt.jsonl (Firefox: results/raw/firefox/firefox_opt.jsonl);
+# log: results/logs/rq34_*.log
 set -uo pipefail
 cd "$(dirname "$0")/.."
 source ./config.sh
@@ -17,7 +19,8 @@ source ./config.sh
 CONFIGS="${*:?give one or more configuration IDs, e.g. T5.1 ALL}"
 PREFIX="${PREFIX:-c1}"
 mkdir -p results/logs
-LOG="results/logs/rq34_$(date +%Y%m%d_%H%M%S).log"
+BROWSER="${BROWSER:-chrome}"; export BROWSER
+LOG="results/logs/rq34_$([ "$BROWSER" = chrome ] || echo "${BROWSER}_")$(date +%Y%m%d_%H%M%S).log"
 
 configs=()
 for c in $CONFIGS; do
@@ -30,7 +33,9 @@ for c in $CONFIGS; do
 done
 mapfile -t configs < <(printf '%s\n' "${configs[@]}" | shuf)
 
-echo "Running ${#configs[@]} configurations; Chrome: $(google-chrome --version 2>/dev/null || echo "custom/${CHROME_PATH:-?}"); log: $LOG" | tee -a "$LOG"
+if [ "$BROWSER" = firefox ]; then BV="Firefox: $(node -e "import('./runner/chrome_common.mjs').then(m=>console.log(m.firefoxPath()))" 2>/dev/null)"
+else BV="Chrome: $(google-chrome --version 2>/dev/null || echo "custom/${CHROME_PATH:-?}")"; fi
+echo "Running ${#configs[@]} configurations; $BV; log: $LOG" | tee -a "$LOG"
 n=0
 for c in "${configs[@]}"; do
   read -r id k t <<< "$c"

@@ -1,4 +1,4 @@
-/* Security evaluation of the optimised prover, in Chrome (classic Web Worker).
+/* Security evaluation of the optimised prover, in the browser (Chrome or Firefox; classic Web Worker).
  *
  * Started by web/bench_page.js for any mode that starts with "sec":
  *   sec-check   correctness and zero-knowledge checks + memory residue scan, one configuration

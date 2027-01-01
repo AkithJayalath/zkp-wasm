@@ -1,6 +1,6 @@
 // Page side of the browser benchmark: reads the URL, starts the worker, collects results.
-// Playwright (runner/chrome_bench.mjs, chrome_check.mjs, chrome_micro.mjs) polls
-// window.__benchDone and reads window.__benchResults.
+// The runners (runner/chrome_common.mjs: Playwright for Chrome, Puppeteer for Firefox) poll
+// window.__benchDone and read window.__benchResults.
 //
 // URL parameters:
 //   circuit, threads (1|all), runs, warmup        as before
@@ -31,6 +31,20 @@
   const log = (m) => { console.log(m); logEl.textContent += m + "\n"; };
   log(`config ${JSON.stringify(cfg)}`);
   log(`crossOriginIsolated=${self.crossOriginIsolated}  hardwareConcurrency=${navigator.hardwareConcurrency}`);
+
+  // Smallest step of performance.now() (browsers coarsen it differently; recorded with the results).
+  function timerResolutionMs() {
+    let best = Infinity;
+    for (let i = 0; i < 200; i++) {
+      const a = performance.now();
+      let b = a;
+      while (b === a) b = performance.now();
+      best = Math.min(best, b - a);
+    }
+    return best;
+  }
+  const timerRes = timerResolutionMs();
+  log(`timer resolution ${(timerRes * 1000).toFixed(1)} us`);
 
   // Page-level memory (page + its workers), measured once per configuration after the
   // runs, while the worker is still alive. It can take several seconds, so it is never
@@ -68,7 +82,7 @@
           if (cfg.mode === "bench") r.page_mem_bytes = memBytes;
         }
       }
-      window.__benchResults = { ...m, userAgent: navigator.userAgent };
+      window.__benchResults = { ...m, userAgent: navigator.userAgent, timerResolutionMs: timerRes };
       window.__benchDone = true;
       if (m.check) log(`CHECK ${m.check.ok ? "PASSED" : "FAILED"}: ${JSON.stringify(m.check.checks)}`);
       if (memBytes) log(`page memory: ${(memBytes / 1048576).toFixed(0)} MiB`);

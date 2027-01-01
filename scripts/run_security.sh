@@ -18,6 +18,8 @@
 #
 # Settings (environment): SEC_C1 (c1_16) SEC_C2 (c2_16) MSM_N (16384) MSM_SAMPLES (100)
 #   PROVE_SAMPLES (50) OVER_SIZES ("16 18"). Logs: results/logs/security_*.log
+# BROWSER=firefox runs every browser step in Firefox (results/raw/firefox/; scripts/run_firefox.sh).
+# fix-dose is native (no browser), so it is skipped for Firefox.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 source ./config.sh
@@ -27,8 +29,9 @@ SEC_C1="${SEC_C1:-c1_16}"; SEC_C2="${SEC_C2:-c2_16}"
 MSM_N="${MSM_N:-16384}"; MSM_SAMPLES="${MSM_SAMPLES:-100}"; PROVE_SAMPLES="${PROVE_SAMPLES:-50}"
 OVER_SIZES="${OVER_SIZES:-16 18}"
 mkdir -p results/logs
-LOG="results/logs/security_${STEP}_$(date +%Y%m%d_%H%M%S).log"
-run() { echo "=== $(date +%T) $*" | tee -a "$LOG"; "$@" 2>&1 | grep -v '^\[chrome\]' | tee -a "$LOG"; return "${PIPESTATUS[0]}"; }
+BROWSER="${BROWSER:-chrome}"; export BROWSER
+LOG="results/logs/security_$([ "$BROWSER" = chrome ] || echo "${BROWSER}_")${STEP}_$(date +%Y%m%d_%H%M%S).log"
+run() { echo "=== $(date +%T) [$BROWSER] $*" | tee -a "$LOG"; "$@" 2>&1 | grep -v '^\[\(chrome\|firefox\)\]' | tee -a "$LOG"; return "${PIPESTATUS[0]}"; }
 
 do_checks() {
   run node scripts/security_selftest.mjs --circuit "$SEC_C1"
@@ -57,6 +60,7 @@ do_overhead() {
 }
 
 do_fix_dose() {
+  if [ "$BROWSER" != chrome ]; then echo "fix-dose is native (no browser): already done, skipped for $BROWSER" | tee -a "$LOG"; return 0; fi
   # native, no browser: the unfixed algorithms take minutes at high shares (that is the finding)
   local out="results/security_equal_dose_k${DOSE_K:-16}.csv"
   echo "=== $(date +%T) native dose table -> $out" | tee -a "$LOG"
@@ -101,4 +105,5 @@ case "$STEP" in
   fix) do_fix_dose; do_fix_checks; do_fix_msm; sleep "$COOLDOWN"; do_fix_prove; sleep "$COOLDOWN"; do_fix_cost ;;
   *) echo "unknown step $STEP"; exit 2 ;;
 esac
-echo "Done $(date +%T). Next: python analysis/analyze_security.py" | tee -a "$LOG"
+if [ "$BROWSER" = chrome ]; then NEXT="python analysis/analyze_security.py"; else NEXT="BROWSER=$BROWSER python analysis/analyze_security.py"; fi
+echo "Done $(date +%T). Next: $NEXT" | tee -a "$LOG"

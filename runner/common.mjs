@@ -6,6 +6,18 @@ import { fileURLToPath } from "node:url";
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
+// Browser for every browser runner: BROWSER=chrome (default) or BROWSER=firefox.
+export const BROWSER = (process.env.BROWSER || "chrome").toLowerCase();
+if (!["chrome", "firefox"].includes(BROWSER)) throw new Error(`BROWSER must be chrome or firefox, not ${BROWSER}`);
+
+// Where a browser runner writes its raw results.
+//   Chrome:  results/raw/<name>                       (unchanged, so the RQ1-RQ4 data stay where they are)
+//   Firefox: results/raw/firefox/<name>, with a leading "chrome" renamed (chrome_opt.jsonl -> firefox_opt.jsonl)
+export function rawFile(name) {
+  if (BROWSER === "chrome") return path.join(ROOT, "results/raw", name);
+  return path.join(ROOT, "results/raw", BROWSER, name.replace(/^chrome/, BROWSER));
+}
+
 // --key value pairs -> object
 export function parseArgs(argv = process.argv) {
   const a = {};

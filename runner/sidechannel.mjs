@@ -10,10 +10,9 @@
 // Every sample is timed in a random order (classes and algorithms/configurations
 // interleaved), so slow drift of the machine cannot look like a class difference.
 // Results: results/raw/sc_msm.jsonl, results/raw/sc_prove.jsonl (analysis/analyze_security.py)
-import path from "node:path";
 import { runPage } from "./chrome_common.mjs";
 import { resolveConfig, browserFlags } from "./configs.mjs";
-import { ROOT, parseArgs, appendJsonl, newBatchId, median } from "./common.mjs";
+import { rawFile, parseArgs, appendJsonl, newBatchId, median } from "./common.mjs";
 
 const a = parseArgs();
 const level = a.level || "msm";
@@ -35,7 +34,7 @@ if (level === "msm") {
   const res = await runPage(params);
   const { meta } = res;
   const recs = res.records.map((r) => ({ batch, when, circuit, browser: res.browser, kernel_info: meta.kernel_info, ...r }));
-  appendJsonl(path.join(ROOT, "results/raw/sc_msm.jsonl"), recs);
+  appendJsonl(rawFile("sc_msm.jsonl"), recs);
   const bad = Object.entries(meta.correct).filter(([, ok]) => !ok);
   console.log(bad.length ? `CORRECTNESS FAILED for ${bad.map(([k]) => k).join(", ")}` : "correctness: every algorithm equals SnarkJS on every class");
   console.log(`\nMSM n=${meta.n}, ${meta.samples} samples per cell (median ms; t = Welch t against "random"; |t| > 4.5 = detectable difference)`);
@@ -56,7 +55,7 @@ if (level === "msm") {
   if (a.classes) params.classes = a.classes;
   const res = await runPage(params, { flags });
   const recs = res.records.map((r) => ({ batch, when, circuit, threads, browser: res.browser, kernel_info: res.meta.kernel_info, ...r }));
-  appendJsonl(path.join(ROOT, "results/raw/sc_prove.jsonl"), recs);
+  appendJsonl(rawFile("sc_prove.jsonl"), recs);
   console.log(`all proofs verified: ${recs.every((r) => r.verified)}`);
   console.log(`\n${circuit} threads=${threads}: median prove time (ms), fixed vs other input classes (Welch t; |t| > 4.5 = detectable)`);
   for (const id of ids) {

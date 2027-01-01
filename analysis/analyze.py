@@ -5,6 +5,8 @@
     python analysis/analyze.py c2_      # another circuit family later
 
 Reads   results/raw/native.jsonl, node.jsonl, chrome.jsonl
+        (BROWSER=firefox: results/raw/firefox/firefox.jsonl instead of chrome.jsonl;
+         writes to results/summary/firefox/ and results/figures/firefox/)
 Writes  results/summary/*.csv   and   results/figures/*.png (+ .pdf)
 
 Only the latest batch of each (runtime, circuit, threads) configuration is used,
@@ -27,6 +29,14 @@ from scipy.stats import mannwhitneyu  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW, SUMMARY, FIGS = ROOT / "results/raw", ROOT / "results/summary", ROOT / "results/figures"
+# BROWSER=firefox: the browser runs come from results/raw/firefox/firefox.jsonl (native and
+# Node.js stay in results/raw/), and tables/figures go to results/summary/firefox/ and
+# results/figures/firefox/, so the Chrome outputs are never overwritten.
+BR = os.environ.get("BROWSER", "chrome").lower()
+BR_NAME = {"chrome": "Chrome", "firefox": "Firefox"}[BR]
+RAW_BR = RAW if BR == "chrome" else RAW / BR
+if BR != "chrome":
+    SUMMARY, FIGS = SUMMARY / BR, FIGS / BR
 # Other circuit families (e.g. c2_ for the generality check) write to their own subfolders,
 # so the C1 tables and figures are never overwritten.
 _PREFIX = sys.argv[1] if len(sys.argv) > 1 else "c1_"
@@ -35,13 +45,13 @@ if _PREFIX != "c1_":
 SUMMARY.mkdir(parents=True, exist_ok=True)
 FIGS.mkdir(parents=True, exist_ok=True)
 
-RUNTIMES = ["native", "node", "chrome"]
+RUNTIMES = ["native", "node", BR]
 # Runtimes drawn in figures (tables always use all). FIG_RUNTIMES=native,chrome draws native vs Chrome only;
 # those figures get a suffix (e.g. F1_rq1_scaling_native-chrome.png) so the full versions are kept.
 FIG_RUNTIMES = [r for r in os.environ.get("FIG_RUNTIMES", ",".join(RUNTIMES)).split(",") if r in RUNTIMES]
 FIG_SUFFIX = "" if FIG_RUNTIMES == RUNTIMES else "_" + "-".join(FIG_RUNTIMES)
-RT_LABEL = {"native": "Native (Rapidsnark)", "node": "Node.js (SnarkJS WASM)", "chrome": "Chrome (SnarkJS WASM)"}
-RT_COLOR = {"native": "#2a78d6", "node": "#eb6834", "chrome": "#1baf7a"}
+RT_LABEL = {"native": "Native (Rapidsnark)", "node": "Node.js (SnarkJS WASM)", BR: f"{BR_NAME} (SnarkJS WASM)"}
+RT_COLOR = {"native": "#2a78d6", "node": "#eb6834", BR: "#1baf7a"}
 STAGES = ["load_io", "witness", "qap", "fft", "msm", "finalize"]
 STAGE_LABEL = {
     "load_io": "S0–S1 Load + data bridging",
@@ -73,7 +83,7 @@ plt.rcParams.update({
 def load():
     rows = []
     for rt in RUNTIMES:
-        f = RAW / f"{rt}.jsonl"
+        f = (RAW_BR if rt == BR else RAW) / f"{rt}.jsonl"
         if f.exists():
             rows += [json.loads(line) for line in f.read_text().splitlines() if line.strip()]
     if not rows:
@@ -143,7 +153,7 @@ def config_summary(warm):
 
 
 def overhead_table(warm, metric="total_ms"):
-    pairs = [("chrome", "native"), ("node", "native"), ("chrome", "node")]
+    pairs = [(BR, "native"), ("node", "native"), (BR, "node")]
     out = []
     for (k, th), g in warm.groupby(["k", "threads"]):
         for a, b in pairs:
@@ -176,7 +186,7 @@ def stage_table(warm):
         g = g.droplevel([0, 1])
         if "native" not in g.index:
             continue
-        for target in ["chrome", "node"]:
+        for target in [BR, "node"]:
             if target not in g.index:
                 continue
             delta = g.loc[target] - g.loc["native"]
@@ -216,7 +226,7 @@ def fig_scaling(summ):
             ax.errorbar(g.domain, g.median_total_ms, yerr=yerr, color=RT_COLOR[rt], marker="o",
                         markersize=6, linewidth=2, capsize=3, label=RT_LABEL[rt])
             last = g.iloc[-1]
-            dy = {"chrome": 6, "node": -6}.get(rt, 0)  # keep Chrome/Node end labels apart
+            dy = {BR: 6, "node": -6}.get(rt, 0)  # keep Chrome/Node end labels apart
             ax.annotate(RT_LABEL[rt].split(" (")[0], (last.domain, last.median_total_ms), xytext=(6, dy),
                         textcoords="offset points", va="center", color=INK, fontsize=9)
         ax.set_xscale("log", base=2)
@@ -231,15 +241,15 @@ def fig_scaling(summ):
 
 
 def fig_ratio(ov):
-    ov = ov[ov.comparison.isin(["chrome/native", "node/native"])]
+    ov = ov[ov.comparison.isin([f"{BR}/native", "node/native"])]
     ths = [t for t in ["1", "all"] if t in set(ov.threads)]
     if not ths:
         return
     fig, axes = plt.subplots(1, len(ths), figsize=(5.2 * len(ths), 4), sharey=True, squeeze=False)
-    colors = {"chrome/native": RT_COLOR["chrome"], "node/native": RT_COLOR["node"]}
-    labels = {"chrome/native": "Chrome ÷ native", "node/native": "Node.js ÷ native"}
+    colors = {f"{BR}/native": RT_COLOR[BR], "node/native": RT_COLOR["node"]}
+    labels = {f"{BR}/native": f"{BR_NAME} ÷ native", "node/native": "Node.js ÷ native"}
     for ax, th in zip(axes[0], ths):
-        for comp in [c for c in ["chrome/native", "node/native"] if c.split("/")[0] in FIG_RUNTIMES]:
+        for comp in [c for c in [f"{BR}/native", "node/native"] if c.split("/")[0] in FIG_RUNTIMES]:
             g = ov[(ov.threads == th) & (ov.comparison == comp)].sort_values("k")
             if g.empty:
                 continue
@@ -261,7 +271,7 @@ def fig_ratio(ov):
     save(fig, "F2_rq1_overhead_ratio")
 
 
-def fig_waterfall(med, k, th, target="chrome"):
+def fig_waterfall(med, k, th, target=BR):
     try:
         nat, tgt = med.loc[(k, th, "native")], med.loc[(k, th, target)]
     except KeyError:
@@ -383,15 +393,15 @@ def main():
     fig_scaling(summ)
     fig_ratio(ov[ov.metric == "total_ms"])
     for (k, th) in sorted({(k, th) for k, th, _ in med.index}):
-        for target in [t for t in ["chrome", "node"] if t in FIG_RUNTIMES]:
+        for target in [t for t in [BR, "node"] if t in FIG_RUNTIMES]:
             fig_waterfall(med, k, th, target)
     for k in sorted({k for k, _, _ in med.index}):
         fig_shares(med, k)
     fig_memory(summ)
 
     print("\nRQ1 headline (end-to-end, warm, median ratio [95% CI]):")
-    for _, r in ov[(ov.metric == "total_ms") & (ov.comparison == "chrome/native")].iterrows():
-        print(f"  2^{int(r.k):<3} {THREAD_LABEL[r.threads]:<10} Chrome/native = {r.ratio:6.2f}x  [{r.ci95_lo:.2f}, {r.ci95_hi:.2f}]")
+    for _, r in ov[(ov.metric == "total_ms") & (ov.comparison == f"{BR}/native")].iterrows():
+        print(f"  2^{int(r.k):<3} {THREAD_LABEL[r.threads]:<10} {BR_NAME}/native = {r.ratio:6.2f}x  [{r.ci95_lo:.2f}, {r.ci95_hi:.2f}]")
     if len(st):
         print("\nRQ2 headline (stage with the largest share of the added time):")
         for (k, th, comp), g in st.groupby(["k", "threads", "compare"]):

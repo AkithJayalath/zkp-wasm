@@ -85,3 +85,30 @@ Results: `results/raw/security_*.jsonl`, `sc_*.jsonl` → `results/summary/secur
 ALL-Z = ALL built with the `wipe` feature. ALL-S = ALL with the capped-retry batch-affine MSM
 (`msm:ba-safe`, fix for the repeated-scalar worst case); ALL-SZ = both fixes. Security runs
 never write to `chrome_opt.jsonl`.
+
+## Cross-browser replication in Firefox (runbook 2, week 10)
+
+Every browser experiment (RQ1–RQ4, C2 generality, security evaluation and fix) repeated in
+Firefox, with the same circuits, sizes, threads, run counts and cool-downs as Chrome. Firefox is
+Mozilla's release build, downloaded into `tools/browsers/` and driven by Puppeteer over
+WebDriver BiDi (Chrome stays on Playwright). Any browser runner takes `BROWSER=firefox`.
+
+| Step | Command |
+| --- | --- |
+| Install Firefox (release build) | `bash scripts/run_firefox.sh install` |
+| Smoke test: every configuration loads and verifies | `bash scripts/run_firefox.sh smoke` |
+| RQ1/RQ2 baseline B1, 2^12–2^18 / 2^20 (benchmark mode) | `bash scripts/run_firefox.sh rq1` / `rq1-20` |
+| RQ3 techniques, 2^12–2^18 / 2^20 (benchmark mode) | `bash scripts/run_firefox.sh rq3` / `rq3-20` |
+| RQ4 ALL, ALL-W, 2^12–2^20 (benchmark mode) | `bash scripts/run_firefox.sh rq4` |
+| C2 generality, B1 + ALL (benchmark mode) | `bash scripts/run_firefox.sh c2` |
+| Per-operation benchmark (benchmark mode) | `bash scripts/run_firefox.sh micro` |
+| Security evaluation + fix (benchmark mode) | `bash scripts/run_firefox.sh security` |
+| Chrome B1 + ALL again in the same week (benchmark mode) | `bash scripts/run_firefox.sh chrome-now` |
+| Firefox tables + figures | `BROWSER=firefox python analysis/analyze.py` (and `c2_`), `analyze_rq34.py` (and `c2_`), `analyze_security.py` |
+| Chrome vs Firefox | `python analysis/analyze_browsers.py` |
+
+Results: `results/raw/firefox/` (Chrome files in `results/raw/` are never written) →
+`results/summary/firefox/`, `results/figures/firefox/`; comparison in `results/summary/browsers/`
+and `results/figures/browsers/` (F19–F21). Firefox has the wide-arithmetic instructions on by
+default since version 155, so T5.2, ALL-W and ALL-SW need no flag there; the deployment check
+turns them off with the pref `javascript.options.wasm_wide_arithmetic=false`.

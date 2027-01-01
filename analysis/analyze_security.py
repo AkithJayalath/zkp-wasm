@@ -2,6 +2,7 @@
 """Security evaluation: tables and figures.
 
     python analysis/analyze_security.py
+    BROWSER=firefox python analysis/analyze_security.py     # the Firefox runs
 
 Reads   results/raw/security_checks.jsonl   correctness / zero-knowledge checks  (runner/security_check.mjs)
         results/raw/security_memory.jsonl   memory residue after a proof         (runner/security_check.mjs)
@@ -23,6 +24,7 @@ Timing leakage test (TVLA style, as used for side-channel evaluation of crypto c
 from pathlib import Path
 import json
 import math
+import os
 
 import numpy as np
 import pandas as pd
@@ -37,9 +39,12 @@ except ImportError:  # p-values fall back to the normal approximation
     stats = None
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW = ROOT / "results/raw"
-OUT = ROOT / "results/summary/security"
-FIGS = ROOT / "results/figures/security"
+# BROWSER=firefox: reads results/raw/firefox/ and writes results/summary/firefox/security/ and
+# results/figures/firefox/security/ (the Chrome outputs are never overwritten).
+BR = os.environ.get("BROWSER", "chrome").lower()
+RAW = ROOT / "results/raw" if BR == "chrome" else ROOT / "results/raw" / BR
+OUT = ROOT / "results/summary/security" if BR == "chrome" else ROOT / "results/summary" / BR / "security"
+FIGS = ROOT / "results/figures/security" if BR == "chrome" else ROOT / "results/figures" / BR / "security"
 OUT.mkdir(parents=True, exist_ok=True)
 FIGS.mkdir(parents=True, exist_ok=True)
 RNG = np.random.default_rng(42)
@@ -333,6 +338,9 @@ def overhead(raw="security_overhead.jsonl", other="ALL-Z", table="wipe_overhead.
 
 # ===================================================== 7. repeated scalars ===
 def dose():
+    if BR != "chrome":
+        print("  (repeated-scalar dose table is native, no browser: see the Chrome output)")
+        return
     files = sorted((ROOT / "results").glob("security_equal_dose_k*.csv"))
     if not files:
         print("  (no results/security_equal_dose_k*.csv yet)")
@@ -378,7 +386,7 @@ def deploy():
 
 
 if __name__ == "__main__":
-    print("Security evaluation")
+    print(f"Security evaluation ({BR})")
     checks()
     memory()
     sc_msm()
